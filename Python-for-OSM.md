@@ -17,3 +17,7 @@ sudo apt install build-essential libssl-dev libffi-dev python3-dev
 pip3 install python-keystoneclient
 pip3 install gnocchiclient
 ```
+
+Quick notes
+
+In order to get MON running, I had to edit setup.py and remove some dependencies that were not pulled, and install those modules by hand.
