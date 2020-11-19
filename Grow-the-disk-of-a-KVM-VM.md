@@ -6,8 +6,10 @@ https://computingforgeeks.com/extending-root-filesystem-using-lvm-linux/
 
 ```
 
-Shutdown the VM
+Shutdown the VM.
+
 Get the image disk and resize it with `sudo qemu-img resize <image file> +10G`
+
 Check the result with `sudo qemu-img info <image file>`
 
 Notice that the file may be smaller than reported by qemu-img
