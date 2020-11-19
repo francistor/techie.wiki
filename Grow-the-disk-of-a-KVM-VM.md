@@ -2,6 +2,7 @@ sources
 
 ```
 https://computingforgeeks.com/how-to-extend-increase-kvm-virtual-machine-disk-size/
+https://computingforgeeks.com/extending-root-filesystem-using-lvm-linux/
 
 ```
 
