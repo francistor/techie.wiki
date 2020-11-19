@@ -16,4 +16,13 @@ Notice that the file may be smaller than reported by qemu-img
 
 Install utilities if necessary with `sudo apt -y install cloud-guest-utils`
 
-Get the partition to be grown with `lsblk`, and then `sudo growpart /dev/vda 2`
+Get the partition to be grown with `lsblk`, and then `sudo growpart /dev/vda 3`
+
+Resize to occupy all space with `sudo pvresize /dev/vda3`
+
+Get the name of the volume group `sudo vgs`
+
+Extend the logical volume `sudo lvextend -l +100%FREE /dev/name-of-volume-group/name-of-lv`
+
+
+
