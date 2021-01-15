@@ -24,7 +24,7 @@ Get the name of the volume group `sudo vgs`
 
 Extend the logical volume `sudo lvextend -l +100%FREE /dev/name-of-volume-group/name-of-lv`
 
-Resize the filesystem with `resizefs /dev/name-of-vg` such as `sudo resize2fs /dev/ubuntu-vg/ubuntu-lv`
+Resize the filesystem with `resize2fs /dev/name-of-vg` such as `sudo resize2fs /dev/ubuntu-vg/ubuntu-lv`
 
 
 
