@@ -20,3 +20,5 @@ This parameter is needed by elasticsearch
 ```
 vm.max_map_count=262144
 ```
+
+Apply the changes with `sysctl --system`
