@@ -1,1 +1,18 @@
-Welcome to the techie wiki!
+Miscelaneous
+* [Grow the disk of a KVM Disk](https://github.com/francistor/techie/wiki/101.-Grow-the-disk-of-a-KVM-VM)
+
+Kubernetes
+* [Setup a Kubernetes cluster on bare virtual machines](https://github.com/francistor/techie/wiki/301.-Setup-a-Kubernetes-cluster-on-bare-virtual-machines)
+* [Create an Storage class using Rook](https://github.com/francistor/techie/wiki/302.-Create-a-storage-class-for-the-Kubernetes-cluster-using-Rook)
+* [Accessing the Kubelet API from the outside. Metrics-Server](https://github.com/francistor/techie/wiki/303.-Accessing-the-kubelet-API-from-the-outside.-Metrics-server)
+* [Kubernetes Network Performance](https://github.com/francistor/techie/wiki/304.-Kubernetes-Network-Performance)
+* [Ephemeral container in Kubernetes](https://github.com/francistor/techie/wiki/305.-Ephemeral-container-in-Kubernetes)
+* [Charmed Kubernetes installation caveats](https://github.com/francistor/techie/wiki/306.-Charmed-Kubernetes-installation)
+
+Software installs
+* [Postgres](https://github.com/francistor/techie/wiki/401.-Postgresql-setup-and-commands)
+* [Harbor](https://github.com/francistor/techie/wiki/402.-Harbor)
+
+VMWare
+* [VMWare Installation](https://github.com/francistor/techie/wiki/601.-VMWare-installation)
+* [ESXi cluster with VIO] (https://github.com/francistor/techie/wiki/602.-ESXi-Cluster-with-VIO)
