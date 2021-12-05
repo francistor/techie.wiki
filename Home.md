@@ -15,4 +15,4 @@ Software installs
 
 VMWare
 * [VMWare Installation](https://github.com/francistor/techie/wiki/601.-VMWare-installation)
-* [ESXi cluster with VIO] (https://github.com/francistor/techie/wiki/602.-ESXi-Cluster-with-VIO)
+* [ESXi cluster with VIO](https://github.com/francistor/techie/wiki/602.-ESXi-Cluster-with-VIO)
