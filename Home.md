@@ -16,3 +16,6 @@ Software installs
 VMWare
 * [VMWare Installation](https://github.com/francistor/techie/wiki/601.-VMWare-installation)
 * [ESXi cluster with VIO](https://github.com/francistor/techie/wiki/602.-ESXi-Cluster-with-VIO)
+
+FRR
+* [FRR Installation](https://github.com/francistor/techie/wiki/901.-FRR-Installation)
