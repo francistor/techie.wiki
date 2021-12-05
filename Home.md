@@ -1,4 +1,4 @@
-Miscelaneous
+KVM
 * [Grow the disk of a KVM Disk](https://github.com/francistor/techie/wiki/101.-Grow-the-disk-of-a-KVM-VM)
 
 Kubernetes
