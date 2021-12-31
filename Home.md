@@ -19,4 +19,4 @@ VMWare
 * [ESXi cluster with VIO](https://github.com/francistor/techie/wiki/602.-ESXi-Cluster-with-VIO)
 
 FRR
-* [FRR Installation](https://github.com/francistor/techie/wiki/701.-FRR-Installation)
+* [FRR](https://github.com/francistor/techie/wiki/701.-FRR-Installation)
