@@ -13,6 +13,7 @@ Kubernetes
 Software installs
 * [Postgres](https://github.com/francistor/techie/wiki/401.-Postgresql-setup-and-commands)
 * [Harbor](https://github.com/francistor/techie/wiki/402.-Harbor)
+* [Ndb](https://github.com/francistor/techie/wiki/403.-Mysql-cluster-NDB)
 
 VMWare
 * [VMWare Installation](https://github.com/francistor/techie/wiki/601.-VMWare-installation)
