@@ -108,5 +108,5 @@ spec:
     image: alpine
 EOF
 ```
-
+The two pods may ping each other using the secondary interface
 
