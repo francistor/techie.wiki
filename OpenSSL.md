@@ -22,6 +22,9 @@ CN = www.your-new-domain.com
 [ req_ext ]
 subjectAltName = @alt_names
 
+[ v3_req ]
+subjectAltName = @alt_names
+
 [ alt_names ]
 DNS.1 = your-new-domain.com
 DNS.2 = www.your-new-domain.com
