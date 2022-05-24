@@ -29,12 +29,9 @@ subjectAltName = @alt_names
 DNS.1 = your-new-domain.com
 DNS.2 = www.your-new-domain.com
 DNS.3 = localhost
-IP.1  = 127.0.0.1
-IP.2  = ::1
 EOF
 )
 ```
-
 
 ## View the contents of the certificate
 
