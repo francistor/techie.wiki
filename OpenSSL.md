@@ -1,4 +1,4 @@
-# One liner for generating a certificate and private key
+## One liner for generating a certificate and private key
 
 ```
 openssl req -x509 -nodes -newkey rsa:4096 -keyout key.pem -out cert.pem -sha256 -days 3650 -config <(
@@ -32,7 +32,7 @@ EOF
 )
 ```
 
-# View the contents of the certificate
+## View the contents of the certificate
 
 ```
 openssl x509 -in cert.pem -text
