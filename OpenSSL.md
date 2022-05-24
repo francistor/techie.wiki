@@ -10,7 +10,7 @@ default_md = sha256
 req_extensions = req_ext
 distinguished_name = dn
 
-[ dn ]
+[dn]
 C=ES
 ST=Madrid
 L=Madrid
@@ -19,13 +19,13 @@ OU=Testing Domain
 emailAddress=francisco.cardosogil@gmail.com
 CN = www.your-new-domain.com
 
-[ req_ext ]
+[req_ext]
 subjectAltName = @alt_names
 
-[ v3_req ]
+[v3_req]
 subjectAltName = @alt_names
 
-[ alt_names ]
+[alt_names]
 DNS.1 = your-new-domain.com
 DNS.2 = www.your-new-domain.com
 DNS.3 = localhost
