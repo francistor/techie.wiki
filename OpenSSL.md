@@ -17,7 +17,7 @@ L=Madrid
 O=End Point
 OU=Testing Domain
 emailAddress=francisco.cardosogil@gmail.com
-CN = www.your-new-domain.com
+CN = your-new-domain.com
 
 [req_ext]
 subjectAltName = @alt_names
@@ -29,6 +29,7 @@ subjectAltName = @alt_names
 DNS.1 = your-new-domain.com
 DNS.2 = www.your-new-domain.com
 DNS.3 = localhost
+IP.1 = 127.0.0.1
 EOF
 )
 ```
