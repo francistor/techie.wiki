@@ -19,9 +19,6 @@ OU=Testing Domain
 emailAddress=francisco.cardosogil@gmail.com
 CN = www.your-new-domain.com
 
-[req_ext]
-subjectAltName = @alt_names
-
 [v3_req]
 subjectAltName = @alt_names
 
@@ -34,6 +31,7 @@ IP.2  = ::1
 EOF
 )
 ```
+
 
 ## View the contents of the certificate
 
