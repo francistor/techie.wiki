@@ -26,4 +26,4 @@ CONFD
 * [CONFD](https://github.com/francistor/techie/wiki/801.-Confd)
 
 OPENSSL
-* [Generate certificate and key for https server](https://github.com/francistor/techie/wiki/901.-openssl)
+* [Generate certificate and key for https server](https://github.com/francistor/techie/wiki/901.-OpenSSL)
