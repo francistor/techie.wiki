@@ -27,3 +27,6 @@ CONFD
 
 OPENSSL
 * [Generate certificate and key for https server](https://github.com/francistor/techie/wiki/901.-OpenSSL)
+
+JAVA DEVELOPMENT
+* [Package using Maven]((https://github.com/francistor/techie/wiki/1000.-Maven)
