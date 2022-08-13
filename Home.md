@@ -22,9 +22,6 @@ VMWare
 FRR
 * [FRR](https://github.com/francistor/techie/wiki/701.-FRR)
 
-CONFD
-* [CONFD](https://github.com/francistor/techie/wiki/801.-Confd)
-
 OPENSSL
 * [Generate certificate and key for https server](https://github.com/francistor/techie/wiki/901.-OpenSSL)
 
