@@ -30,4 +30,4 @@ Java Development
 * [Notes for API Security in Action](https://github.com/francistor/techie/wiki/1001.-Notes-for-API-Security-in-action)
 
 OpenTelemetry / Jaeger
-* 
+* [Instrumenting Go applicaton with Jaeger](https://github.com/francistor/techie/wiki/1002.-Instrumenting-go-application-with-Jaeger)
