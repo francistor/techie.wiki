@@ -22,9 +22,12 @@ VMWare
 FRR
 * [FRR](https://github.com/francistor/techie/wiki/701.-FRR)
 
-OPENSSL
+Openssl
 * [Generate certificate and key for https server](https://github.com/francistor/techie/wiki/901.-OpenSSL)
 
-JAVA DEVELOPMENT
+Java Development
 * [Package using Maven](https://github.com/francistor/techie/wiki/1000.-Maven)
 * [Notes for API Security in Action](https://github.com/francistor/techie/wiki/1001.-Notes-for-API-Security-in-action)
+
+OpenTelemetry / Jaeger
+* 
