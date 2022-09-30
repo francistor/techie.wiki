@@ -10,6 +10,10 @@ The available versions can be obtained using
 
 ```
 apt-cache policy slapd
+
+# or
+
+apt-cache madison slapd
 ```
 
 It seems that normally there is only one version available. So, fine control over which version to install is not possible.
