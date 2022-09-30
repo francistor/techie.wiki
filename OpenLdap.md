@@ -20,7 +20,23 @@ It seems that normally there is only one version available. So, fine control ove
 
 ## Tune initial configuration
 
-Use `sudo dpkg-reconfigure slapd` to modify the default DIT
+Use `sudo dpkg-reconfigure slapd` to modify the default DIT and change the organization to `dc=minsait,dc=com`
+
+## Initial data
+
+Initially there will be an entry of type `organization` with dn `dc=minsait,dc=com` and an entry of type `organizationalrole` with dn `cn=admin,dc=minsait,dc=com`, which will be the rootDN (assuming the corresponding values have been configured using dpkg-reconfigure)
+
+This can be verified using integrated authentication
+
+```
+ldapsearch -H ldapi:/// -Y EXTERNAL -b "dc=minsait,dc=com"
+```
+
+Or basic authentication
+
+```
+ldapsearch -x -wadmin -D "cn=admin,dc=minsait,dc=com" -b "dc=minsait,dc=com"
+```
 
 ## Add additional database
 
