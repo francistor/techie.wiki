@@ -89,7 +89,60 @@ With the service stopped, `slapcat -n <database-number> -l <ldif-file>` will dum
 
 The utilities need to be executed as root, and in some circumstances, the created configuration files will have the wrong permissions. Udpate using `chown -R openldap:openldap *` to fix the issue.
 
+## Replication
 
+Load the syncrepl module
 
+```
+cat > enable-syncprov.ldif
+dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: syncprov.la
+^D
 
+sudo ldapadd -Y EXTERNAL -H ldapi:/// -f enable-syncprov.ldif
+```
 
+### Provider configuration
+
+Configure the overlay for the desired database. `SpCheckpoint <operations> <minutes> `defines the size/interval of checkpoints
+
+```
+cat > syncprov-options.ldif
+# Add indexes to the frontend db.
+dn: olcDatabase={3}mdb,cn=config
+changetype: modify
+add: olcDbIndex
+olcDbIndex: entryCSN eq
+-
+add: olcDbIndex
+olcDbIndex: entryUUID eq
+
+# syncrepl Provider for desired db
+dn: olcOverlay=syncprov,olcDatabase={3}mdb,cn=config
+changetype: add
+objectClass: olcOverlayConfig
+objectClass: olcSyncProvConfig
+olcOverlay: syncprov
+olcSpCheckpoint: 100 10
+olcSpSessionLog: 100
+^D
+
+sudo ldapadd -Y EXTERNAL -H ldapi:/// -f syncprov-options.ldif
+```
+
+Create the replication user
+
+```
+cat > replication-user.ldif
+dn: cn=syncrepl,ou=aaa,o=ggc
+objectClass: simpleSecurityObject
+objectClass: organizationalRole
+cn: syncrepl
+description: Replication user
+userPassword: syncrepl
+^D
+
+sudo ldapadd -Y EXTERNAL -H ldapi:/// -f replication-user.ldif
+```
