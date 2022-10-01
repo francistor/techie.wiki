@@ -125,8 +125,8 @@ changetype: add
 objectClass: olcOverlayConfig
 objectClass: olcSyncProvConfig
 olcOverlay: syncprov
-olcSpCheckpoint: 100 10
-olcSpSessionLog: 100
+olcSpCheckpoint: 100 1
+olcSpSessionLog: 1000000
 ^D
 
 sudo ldapadd -Y EXTERNAL -H ldapi:/// -f syncprov-options.ldif
@@ -144,32 +144,32 @@ description: Replication user
 userPassword: syncrepl
 ^D
 
-sudo ldapadd -Y EXTERNAL -H ldapi:/// -f replication-user.ldif
+# This user is created in the users database, where integrated authentication is not configured
+sudo ldapadd -c -x -wadmin -D "cn=admin,ou=aaa,o=ggc" -f replication-user.ldif
+
+# For a better way to create the user, see https://ubuntu.com/server/docs/service-ldap-replication
 ```
 
-### Consumer configuration
+Add permissions to the replication user, and remove limits
 
 ```
-dn: cn=module{0},cn=config
+cat > replication-user-config.ldif
+dn: olcDatabase={3}mdb,cn=config
 changetype: modify
-add: olcModuleLoad
-olcModuleLoad: syncprov
-
-dn: olcDatabase={1}mdb,cn=config
-changetype: modify
-add: olcDbIndex
-olcDbIndex: entryUUID eq
+add: olcAccess
+olcAccess: {0}to *
+  by dn.exact="cn=syncrepl,ou=aaa,o=ggc" read
+  by * break
 -
-add: olcSyncrepl
-olcSyncrepl: rid=0
-  provider=ldap://n2
-  bindmethod=simple
-  binddn="cn=syncrepl,ou=aaa,o=ggc" credentials=syncrepl
-  searchbase="ou=aaa,o=ggc"
-  schemachecking=on
-  type=refreshAndPersist retry="60 +"
--
-add: olcUpdateRef
-olcUpdateRef: ldap://n2
+add: olcLimits
+olcLimits: dn.exact="cn=syncrepl,ou=aaa,o=ggc"
+  time.soft=unlimited time.hard=unlimited
+  size.soft=unlimited size.hard=unlimited
+^D
 
+sudo ldapadd -c -Y EXTERNAL -H ldapi:/// -f replication-user-config.ldif
 ```
+
+
+
+
