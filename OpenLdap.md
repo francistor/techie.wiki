@@ -81,6 +81,13 @@ Also, apparmor configured with the correct permissions. Edit `/etc/apparmor.d/us
 /var/lib/ldap-additional/alock kw,
 ```
 
+## Backup and restore
+
+With the service stopped, `slapcat -n <database-number> -l <ldif-file>` will dump the contents to an ldif file.
+
+`slapadd -n <database-number> -c -v -l <ldif-file> `will load the contents into the specified database `-c` will force continuing even if errors are found.
+
+
 
 
 
