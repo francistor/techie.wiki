@@ -146,3 +146,30 @@ userPassword: syncrepl
 
 sudo ldapadd -Y EXTERNAL -H ldapi:/// -f replication-user.ldif
 ```
+
+### Consumer configuration
+
+```
+dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: syncprov
+
+dn: olcDatabase={1}mdb,cn=config
+changetype: modify
+add: olcDbIndex
+olcDbIndex: entryUUID eq
+-
+add: olcSyncrepl
+olcSyncrepl: rid=0
+  provider=ldap://n2
+  bindmethod=simple
+  binddn="cn=syncrepl,ou=aaa,o=ggc" credentials=syncrepl
+  searchbase="ou=aaa,o=ggc"
+  schemachecking=on
+  type=refreshAndPersist retry="60 +"
+-
+add: olcUpdateRef
+olcUpdateRef: ldap://n2
+
+```
