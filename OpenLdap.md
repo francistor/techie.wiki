@@ -87,6 +87,8 @@ With the service stopped, `slapcat -n <database-number> -l <ldif-file>` will dum
 
 `slapadd -n <database-number> -c -v -l <ldif-file> `will load the contents into the specified database `-c` will force continuing even if errors are found.
 
+The utilities need to be executed as root, and in some circumstances, the created configuration files will have the wrong permissions. Udpate using `chown -R openldap:openldap *` to fix the issue.
+
 
 
 
