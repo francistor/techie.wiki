@@ -40,6 +40,22 @@ ldapsearch -x -wadmin -D "cn=admin,dc=minsait,dc=com" -b "dc=minsait,dc=com"
 
 ## Add additional database
 
+The directory that hosts the database file needs to be created previously, owned by the user `openldap`
+
+Also, apparmor configured with the correct permissions. Edit `/etc/apparmor.d/usr.sbin.slapd` with the following, and then restart apparmor with `sudo service apparmor restart`
+
+```
+# the databases and logs
+/var/lib/ldap/ r,
+/var/lib/ldap/** rwk,
+/var/lib/ldap-additional/ r,
+/var/lib/ldap-additional/** rwk,
+
+# lock file
+/var/lib/ldap/alock kw,
+/var/lib/ldap-additional/alock kw,
+```
+
 The following ldif excerpt creates a new database with the mdb backend. It is a modification of the one created by default and available in `/etc/ldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif`. Take into account that the `dn` has to be appended `cn=config`
 
 ```ldif
@@ -63,22 +79,6 @@ olcDbIndex: cn,uid eq
 olcDbIndex: uidNumber,gidNumber eq
 olcDbIndex: member,memberUid eq
 olcDbMaxSize: 1073741824
-```
-
-The directory that hosts the database file needs to be created previously, owned by the user `openldap`
-
-Also, apparmor configured with the correct permissions. Edit `/etc/apparmor.d/usr.sbin.slapd` with the following, and then restart apparmor with `sudo service apparmor restart`
-
-```
-# the databases and logs
-/var/lib/ldap/ r,
-/var/lib/ldap/** rwk,
-/var/ldip/ldap-additional r,
-/var/lib/ldap-additional/** rwk,
-
-# lock file
-/var/lib/ldap/alock kw,
-/var/lib/ldap-additional/alock kw,
 ```
 
 ## Backup and restore
