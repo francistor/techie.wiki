@@ -185,6 +185,43 @@ Apply using `sudo ldapmodify -c -Y external -H ldapi:/// -f <replic-file.ldif>`
 
 The logging is written to the syslog. To filter use `grep slapd`
 
+## Configure monitoring
+
+Make sure the monitoring module is loaded. Check with `sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=module{0},cn=config" -LLL`. If not enabled, do so
+
+```
+# Load module
+dn: cn=module{0},cn=config
+changetype: modify
+add: olcModuleLoad
+olcModuleLoad: {1}back_monitor
+```
+
+Now, create the hardcoded monitoring database
+
+```
+# Enable monitoring
+dn: olcDatabase={4}Monitor,cn=config
+changetype: add
+objectClass: olcDatabaseConfig
+objectClass: olcMonitorConfig
+olcDatabase: {4}Monitor
+# Used if restricting to monitoring user
+# olcAccess: {0}to dn.subtree="cn=Monitor" by dn.base="<NEW_MONITORING_USER_DISTINGUISHED_NAME>" read by * none
+```
+
+This will dump the monitoring objects
+
+```
+sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=Monitor" -s sub 1.1
+```
+
+For instance, to check the uptime
+
+```
+sudo ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=Uptime,cn=Time,cn=Monitor" -s base '*' '+'
+```
+
 ## Checkings
 
 In the master Galicia database, check that the syncrepl user is created using
