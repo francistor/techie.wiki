@@ -1,6 +1,6 @@
 ## Installation
 
-Install a specifc version
+To install an OpenLdap version using the ubuntu repositories
 
 ```
 sudo apt-get install slapd=2.4.49+dfsg-2ubuntu1.9
@@ -18,25 +18,23 @@ apt-cache madison slapd
 
 It seems that normally there is only one version available. So, fine control over which version to install is not possible.
 
-## Tune initial configuration
+## Initial configuration
 
-Use `sudo dpkg-reconfigure slapd` to modify the default DIT and change the organization to `dc=minsait,dc=com`
+The installer prompts for the root user of a default database. The configuration database uses integrated authentication: root can make changes. We will not use this database and this user for anything. By default, dc=example,dc=nodomain is used as the root.
 
-## Initial data
+Initially there will be an entry of type `organization` with dn `dc=example,dc=nodomain` and an entry of type `organizationalrole` with dn `cn=admin,dc=example,dc=nodomain`, which will be the rootDN
 
-Initially there will be an entry of type `organization` with dn `dc=minsait,dc=com` and an entry of type `organizationalrole` with dn `cn=admin,dc=minsait,dc=com`, which will be the rootDN (assuming the corresponding values have been configured using dpkg-reconfigure)
-
-This can be verified using integrated authentication
+To check that the installation is correct, and assuming the `admin` password has been set, use the following command
 
 ```
-ldapsearch -H ldapi:/// -Y EXTERNAL -b "dc=minsait,dc=com"
+ldapsearch -x -wadmin -D "cn=admin,dc=example,dc=nodomain" -b "dc=example,dc=nodomain"
 ```
 
-Or basic authentication
+To check the initial configuration, use `slapcat -n 0`
 
-```
-ldapsearch -x -wadmin -D "cn=admin,dc=minsait,dc=com" -b "dc=minsait,dc=com"
-```
+## Fine tuning of initial configuration
+
+If for any reason we want to tune this initial, default database, we can use later `sudo dpkg-reconfigure slapd`, but in this exercise we'll create another database for holding the aaa data.
 
 ## Add additional database
 
@@ -48,12 +46,12 @@ Also, apparmor configured with the correct permissions. Edit `/etc/apparmor.d/us
 # the databases and logs
 /var/lib/ldap/ r,
 /var/lib/ldap/** rwk,
-/var/lib/ldap-additional/ r,
-/var/lib/ldap-additional/** rwk,
+/var/lib/ldap-ggc/ r,
+/var/lib/ldap-ggc/** rwk,
 
 # lock file
 /var/lib/ldap/alock kw,
-/var/lib/ldap-additional/alock kw,
+/var/lib/ldap-ggc/alock kw,
 ```
 
 The following ldif excerpt creates a new database with the mdb backend. It is a modification of the one created by default and available in `/etc/ldap/slapd.d/cn=config/olcDatabase={1}mdb.ldif`. Take into account that the `dn` has to be appended `cn=config`
@@ -64,7 +62,7 @@ changetype: add
 objectClass: olcDatabaseConfig
 objectClass: olcMdbConfig
 olcDatabase: {2}mdb
-olcDbDirectory: /var/lib/ldap-additional
+olcDbDirectory: /var/lib/ldap-ggc
 olcSuffix: dc=minsait2,dc=com
 olcAccess: {0}to attrs=userPassword by self write by anonymous auth by * non
  e
@@ -87,65 +85,48 @@ With the service stopped, `slapcat -n <database-number> -l <ldif-file>` will dum
 
 `slapadd -n <database-number> -c -v -l <ldif-file> `will load the contents into the specified database `-c` will force continuing even if errors are found.
 
-The utilities need to be executed as root, and in some circumstances, the created configuration files will have the wrong permissions. Udpate using `chown -R openldap:openldap *` to fix the issue.
+The utilities need to be executed as root, and in some circumstances, the created configuration files will have the wrong permissions. Udpate using `chown -R openldap:openldap *` to fix the issue. Another option is to `sudo -u openldap` for executing slapadd
 
 ## Replication
 
 Load the syncrepl module
 
 ```
-cat > enable-syncprov.ldif
 dn: cn=module{0},cn=config
 changetype: modify
 add: olcModuleLoad
 olcModuleLoad: syncprov.la
-^D
-
-sudo ldapadd -Y EXTERNAL -H ldapi:/// -f enable-syncprov.ldif
 ```
 
 ### Provider configuration
 
 Configure the overlay for the desired database. `SpCheckpoint <operations> <minutes> `defines the size/interval of checkpoints
 
+Make sure that the required indexes already exist
 ```
 cat > syncprov-options.ldif
-# Add indexes to the frontend db.
-dn: olcDatabase={3}mdb,cn=config
-changetype: modify
-add: olcDbIndex
-olcDbIndex: entryCSN eq
--
-add: olcDbIndex
-olcDbIndex: entryUUID eq
-
 # syncrepl Provider for desired db
-dn: olcOverlay=syncprov,olcDatabase={3}mdb,cn=config
+dn: olcOverlay=syncprov,olcDatabase={2}mdb,cn=config
 changetype: add
 objectClass: olcOverlayConfig
 objectClass: olcSyncProvConfig
 olcOverlay: syncprov
 olcSpCheckpoint: 100 1
 olcSpSessionLog: 1000000
-^D
-
-sudo ldapadd -Y EXTERNAL -H ldapi:/// -f syncprov-options.ldif
 ```
 
 Create the replication user
 
 ```
-cat > replication-user.ldif
 dn: cn=syncrepl,ou=aaa,o=ggc
 objectClass: simpleSecurityObject
 objectClass: organizationalRole
 cn: syncrepl
 description: Replication user
 userPassword: syncrepl
-^D
 
 # This user is created in the users database, where integrated authentication is not configured
-sudo ldapadd -c -x -wadmin -D "cn=admin,ou=aaa,o=ggc" -f replication-user.ldif
+sudo ldapadd -c -x -wadmin -D "cn=admin,ou=aaa,o=ggc" -f <replication-user-file>.ldif
 
 # For a better way to create the user, see https://ubuntu.com/server/docs/service-ldap-replication
 ```
@@ -153,8 +134,8 @@ sudo ldapadd -c -x -wadmin -D "cn=admin,ou=aaa,o=ggc" -f replication-user.ldif
 Add permissions to the replication user, and remove limits
 
 ```
-cat > replication-user-config.ldif
-dn: olcDatabase={3}mdb,cn=config
+# This is to be applied in the configuration database
+dn: olcDatabase={2}mdb,cn=config
 changetype: modify
 add: olcAccess
 olcAccess: {0}to *
@@ -165,10 +146,44 @@ add: olcLimits
 olcLimits: dn.exact="cn=syncrepl,ou=aaa,o=ggc"
   time.soft=unlimited time.hard=unlimited
   size.soft=unlimited size.hard=unlimited
-^D
-
-sudo ldapadd -c -Y EXTERNAL -H ldapi:/// -f replication-user-config.ldif
 ```
+
+### Consumer configuration
+
+Also load the syncprov module.
+
+Make sure that an index exists for entryUUID, and the remote hostname already exists in the `/etc/hosts` file. A referrer is also added as the last entry.
+
+```
+dn: olcDatabase={2}mdb,cn=config
+changetype: modify
+# Configure remote
+add: olcSyncrepl
+olcSyncrepl: rid=0
+  provider=ldap://n2
+  bindmethod=simple
+  binddn="cn=syncrepl,ou=aaa,o=ggc" credentials=syncrepl
+  searchbase="ou=aaa,o=ggc"
+  schemachecking=on
+  type=refreshAndPersist retry="60 +"
+-
+add: olcUpdateRef
+olcUpdateRef: ldap://n2
+```
+
+## Configure logging
+
+```
+# Configure logging
+dn: cn=config
+changeType: modify
+replace: olcLogLevel
+olcLogLevel: stats sync
+```
+
+Apply using `sudo ldapmodify -c -Y external -H ldapi:/// -f <replic-file.ldif>`
+
+The logging is written to the syslog. To filter use `grep slapd`
 
 ## Checkings
 
