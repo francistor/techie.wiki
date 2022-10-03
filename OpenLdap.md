@@ -170,6 +170,14 @@ olcLimits: dn.exact="cn=syncrepl,ou=aaa,o=ggc"
 sudo ldapadd -c -Y EXTERNAL -H ldapi:/// -f replication-user-config.ldif
 ```
 
+## Checkings
+
+In the master Galicia database, check that the syncrepl user is created using
+
+```
+ldapsearch -x -wadmin -D "cn=admin,ou=aaa,o=ggc" -b "cn=syncrepl,ou=aaa,o=ggc"
+```
+
 
 
 
