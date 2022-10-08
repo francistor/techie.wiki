@@ -230,22 +230,7 @@ In the master Galicia database, check that the syncrepl user is created using
 ldapsearch -x -wadmin -D "cn=admin,ou=aaa,o=ggc" -b "cn=syncrepl,ou=aaa,o=ggc"
 ```
 
-## Adding certificates for TLS
 
-### Installing the root CA
 
-To generate a private key and self-signed certificate
-
-```
-openssl genrsa -out ca.key 4096
-openssl req -new -x509 -days 3560 -key ca.key -out ca.cert.pem
-```
-
-Set as trusted for the Ubuntu system
-
-```
-sudo cp ca.cert.pem /usr/local/share/ca-certificates
-sudo update-ca-certificates
-```
 
 
