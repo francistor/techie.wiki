@@ -95,6 +95,8 @@ echo -n "<password> > /etc/ldapscripts/ldapscripts.passwd
 
 Logs are writen in `/var/log/ldapscripts.log`, but this can be changed in the configuration file.
 
+Templates can be used. Examples are located in `/etc/ldapscripts/ldapscripts.conf`.
+
 #### Usage
 
 From the machine where ldapscripts are installed
