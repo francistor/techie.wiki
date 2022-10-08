@@ -230,6 +230,137 @@ In the master Galicia database, check that the syncrepl user is created using
 ldapsearch -x -wadmin -D "cn=admin,ou=aaa,o=ggc" -b "cn=syncrepl,ou=aaa,o=ggc"
 ```
 
+## Enable TLS
+
+Source `https://www.golinuxcloud.com/configure-openldap-with-tls-certificates/` except for the last step of generating the server certificate.
+
+### Generate the certificates and keys
+
+If existing (probably only in bionic), comment the line `RANDFILE = $ENV::HOME/.rnd` in `/usr/lib/ssl/openssl.cnf` to avoid an error about not being able to open rand file.
+
+Generate key and certificate for root CA
+
+```
+openssl genrsa -out ca.key 4096
+openssl req -new -x509 -days 3560 -key ca.key -out ca.cert.pem
+```
+
+Generate key and server certificate
+
+```
+# Private key
+openssl genrsa -out myldap.key 4096
+
+# Certificate signing request. In the common name, set the name of the server
+openssl req -new -key myldap.key -out myldap.csr
+
+```
+
+Generate extension file for the CSR with the following contents. It seems that the Subject Alternative Names are important. Name `myldap.cnf`
+
+```
+[v3_ca]
+basicConstraints = CA:FALSE
+nsCertType = server
+nsComment = "OpenSSL Generated Server Certificate"
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid,issuer:always
+keyUsage = critical, digitalSignature, keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @alt_names
+[alt_names]
+DNS.1 = myldap 
+```
+
+Generate the server certificate
+
+```
+openssl x509 -req -sha512 -days 3650 -extfile myldap.cnf -CA ca.cert.pem -CAkey ca.key -CAcreateserial -in myldap.csr -out myldap.crt -extensions v3_ca
+```
+
+Check the output, including the SAN (Subject Alternative Names)
+
+```
+openssl x509 -noout -text -in myldap.crt
+```
+
+Check that the created certificate can be validated by the root CA
+
+```
+openssl verify -CAfile ca.cert.pem myldap.crt
+```
+
+### Enable TLS in the server
+
+Source `https://www.golinuxcloud.com/configure-openldap-with-tls-certificates/`
+
+The best way is to enable StartTLS instead of ldaps. This uses port 389, the same as for LDAP, but the connection is upgraded, instead of port 636.
+
+Copy the key and server certificate to some location in the server, and the CA certificate in another location. For example
+
+```
+# Copy here myldap.crt and myldap.key
+mkdir /usr/local/etc/openldap/certs
+
+# Copy here ca.cert.pem
+mkdir /usr/local/etc/openldap/cacerts
+```
+
+Those directories must be enabled in apparmor config, adding `/usr/local/etc/openldap/** r,` to `/etc/apparmor.d/usr.sbin.slapd`.
+
+Modify the configuration to enable TLS in the server, using the below variables, pointing to the certificates copied. TLSVerifyClient should be allow by default but it isn't, and needs to be modified. There is a configuration also to set the Root CA, which should be done first according to some error reports in Stack Overflow.
+
+```
+cat <<EOF > modifyConfigForCerts.ldif
+dn: cn=config
+changetype: modify
+add: olcTLSCACertificateFile
+olcTLSCACertificateFile: /usr/local/etc/openldap/cacerts/ca.cert.pem
+
+dn: cn=config
+changetype: modify
+replace: olcTLSCertificateKeyFile
+olcTLSCertificateKeyFile: /usr/local/etc/openldap/certs/myldap.key
+-
+replace: olcTLSCertificateFile
+olcTLSCertificateFile: /usr/local/etc/openldap/certs/myldap.crt
+-
+replace: olcTLSVerifyClient
+olcTLSVerifyClient: allow
+
+
+# Apply configuration
+ldapmodify -w secret -D "cn=admin,cn=config"  -f modifyConfigForCerts.ldif
+```
+
+The server configuration is enabled in this way. No need to udpate any other configuration file.
+
+### Enable TLS in the client
+
+Modify the client configuration (in the client machine) to trust the certification authority certificate, adding in `/usr/local/etc/openldap/ldap.conf`
+
+```
+TLS_CACERT /usr/local/etc/openldap/cacerts/ca.cert.pem
+```
+
+To add the certificate globally in the machine, rename `ca.cert.pem` to `ca.cert.crt` and copy to `/usr/local/share/ca-certificates`. Then execute `update-ca-certificates -f`. Some hints here:
+
+* The certificate must have a .crt extension. pem and crt are the same format and a simple rename can be done.
+* The `-f` flag is for "flushing". It will recreate the whole certificate structure
+* The message `rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL` can be ingnored. But other messages should not be ignored
+
+If this is done, there is no need to modify `TLS_CACERT`
+
+To verify that TLS is working, use
+
+```
+# Notice that the dns name in the certificate must be used
+ldapsearch -x -ZZ -H ldap://myldap
+```
+
+
+
+
 
 
 
