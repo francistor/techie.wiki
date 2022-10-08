@@ -49,6 +49,8 @@ ldap_search_base = dc=telco,dc=minsait,dc=com
 debug_level = 6
 ```
 
+If `cache_credentials` is `False`, the unavailability of the LDAP server will cause users not logging in.
+
 Restart the service with `sudo systemctl start sssd.service`.
 
 The logs will be written in the directory `/var/log/sssd/`.
