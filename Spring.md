@@ -29,7 +29,7 @@ System.out.println(p.getName());
 
 If there is more than one bean for the same type, a name can be used. That name may be the one of the method that instantiates the class or the method can use a @Bean annotation with a name parameter. For instance
 
-```
+```java
 # In the configuration class
     @Bean(name = "my second parrot")
     Parrot AnotherParrot(){
@@ -41,6 +41,48 @@ If there is more than one bean for the same type, a name can be used. That name 
 # To instantiate. We could not have the name in the @Bean annotation and use "AnotherParrot" as name instead.
 var p = context.getBean("my second parrot", Parrot.class);
 ```
+
+## Using stereotype annotations
+
+Useful if we can annotate the class to be instantiated.
+
+Anotate the class to be instantiated with `@Component`.
+
+```java
+@Component
+public class Parrot {
+
+    private String name = "default name";
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+}
+```
+
+The Configuration class must be annotated with `@Configuration` and also with `@ComponentScan(basePackages = <package to scan>)`. No more code is necessary
+
+```java
+@Configuration
+@ComponentScan(basePackages = "com.example")
+public class ProjectConfig {
+}
+
+```
+
+## Adding beans programatically
+
+Using the `Context` `registerBean` method, that requires a lambda that instantiates the class.
+
+```java
+Supplier<Parrot> parrotSupplier = () -> x;
+context.registerBean("parrot1",
+Parrot.class, parrotSupplier);
+```
+
+
 
 
 
