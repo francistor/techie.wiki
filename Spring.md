@@ -82,6 +82,50 @@ context.registerBean("parrot1",
 Parrot.class, parrotSupplier);
 ```
 
+## Wiring
+
+If a class managed by Spring includes a constructor which requires another class also managed by Spring and there is only one instance of that one, it is automatically assigned.
+
+If there are more instances of that class, you can use the @Qualifier annotation to specify which one to wire.
+
+For instance, these are the annotations for the target class
+
+```java
+@Component
+@Qualifier("Canary")
+public class Canary implements Bird{
+
+    private String name = "default canary name";
+
+    @Override
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public void setName(String name) {
+        this.name = name;
+    }
+    
+}
+```
+
+And this is the code of the class using it
+
+```java
+@Component
+public class Person {
+    private String name = "default person name";
+    private Bird bird;
+
+    // Constructor
+    Person(@Qualifier("Canary") Bird bird){
+        this.bird = bird;
+    }
+// Rest of code
+}
+```
+
 
 
 
