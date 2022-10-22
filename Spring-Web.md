@@ -138,6 +138,69 @@ public Product restGetProduct(@RequestBody Product inputProduct){
 }
 ```
 
+## Custom responses
+
+Handlers may return a ResponseEntity<response class>, with customizations for headers and status code.
+
+```java
+@ResponseBody
+@PostMapping("/echoProductWithEntity")
+public ResponseEntity<Product> restGetProductWithEntity(@RequestBody Product inputProduct){
+  var p = new Product(inputProduct.getName() + "_echo", inputProduct.getPrice());
+
+  return ResponseEntity.
+    status(HttpStatus.ACCEPTED).
+     header("customheader", "customvalue").
+      body(p);
+}
+```
+
+## Error treatment
+
+You may want to be able to return a custom object representing an exception. In this case, the `ResponseEntity` must be generic `<?>`
+
+```java
+@ResponseBody
+@PostMapping("/echoProductWithError")
+public ResponseEntity<?> restGetProductWithError(@RequestBody Product inputProduct){
+
+    return ResponseEntity.
+        badRequest().
+        header("custom header", "custom value").
+        body(new ProductError("custom message"));
+}
+```
+
+Also, a specific class may be create to treat specific exception types. The class must be annotated with `@RestControllerAdvice`, and each method, handling one Exception, annotated with `@ExceptionHandler(Exception type>.class)`.
+
+The following code snippets shows the method throwing the exception and the handler class
+
+```java
+@ResponseBody
+@PostMapping("/echoProductWithManagedError")
+public ResponseEntity<?> restGetProductWithManagedError(@RequestBody Product inputProduct){
+
+    throw new RuntimeException("there was a managed error");
+}
+```
+
+```java
+@RestControllerAdvice
+public class ExceptionHandler {
+
+    @org.springframework.web.bind.annotation.ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ProductError> productErrorHandler(RuntimeException e){
+        return ResponseEntity.
+        badRequest().
+        header("custom header", "custom value").
+        body(new ProductError(e.getMessage()));
+    }
+}
+```
+
+
+
+
 
 
 
