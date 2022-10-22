@@ -85,6 +85,8 @@ The data to the view is sent in the Model method parameter, using `addAttribute`
     }
 ```
 
+If returning a template, locate the file under the `resources/templates `folder.
+
 The data may be used in a thymeleaf template using a syntax like this
 
 ```html
@@ -93,6 +95,8 @@ The data may be used in a thymeleaf template using a syntax like this
   <td th:text="${p.price}"></td>
 </tr>
 ```
+
+
 
 
 
