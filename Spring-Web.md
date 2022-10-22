@@ -130,7 +130,7 @@ The encoding in the POST request would be like
 ```
 
 And the code
-```
+```java
 @ResponseBody
 @PostMapping("/echoProduct")
 public Product restGetProduct(@RequestBody Product inputProduct){
