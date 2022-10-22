@@ -96,6 +96,55 @@ The data may be used in a thymeleaf template using a syntax like this
 </tr>
 ```
 
+## Bean scopes
+
+By default, the beans are singletons.
+
+To change the scope, use the following annotations:
+* `@RequestScope` to create a bean for each request
+* `@SessionScope` to create a bean for each session
+
+In order to invalidate a session, use a method with an `HttpSession` parameter and call invalidate() on it.
+
+## REST and JSON encoding
+
+Use the `@ResponseBody` annotation to instruct the Controller method to return the contents of the response instead of a pointer to a view. If the Controller is annotated with `@RestController`, this is equivalent to annotating all methods with `@ResponseBody`.
+
+The method implementing the endpoint will have a parameter annotated @RequestBody that will receive the JSON encoded object. The output will be also automatically translated to JSON. Any type can be sent as response. For instance, we define a Product type
+
+```java
+public class Product {
+    private String name;
+    private double price;
+// Ommited getters and setters
+}
+```
+
+The encoding in the POST request would be like
+
+```json
+{
+    "name": "myproduct", 
+    "price": 12.9
+}
+```
+
+And the code
+```
+@ResponseBody
+@PostMapping("/echoProduct")
+public Product restGetProduct(@RequestBody Product inputProduct){
+    return new Product(inputProduct.getName() + "_echo", inputProduct.getPrice());
+}
+```
+
+
+
+
+
+
+
+
 
 
 
