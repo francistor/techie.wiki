@@ -198,6 +198,59 @@ public class ExceptionHandler {
 }
 ```
 
+## Invoking REST services
+
+Enable OpenFeign as dependency
+
+```xml
+<dependency>
+	<groupId>org.springframework.cloud</groupId>
+	<artifactId>spring-cloud-starter-openfeign</artifactId>
+	<version>3.1.4</version>
+</dependency>
+```
+
+Create an interface that defines the function that will invoke the REST service. Openfeign will implement it under the hood. Use the annotations `@OpenFeign` with any unique `name`, and a `url` pointing to the REST service. The latter could be a parameter in `application.properties`.
+
+```java
+package com.indra.telco.product;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+
+@FeignClient(name = "products", url = "${product.service.url}")
+public interface ProductProxy {
+    @PostMapping
+    public Product getProduct(@RequestHeader String requestId, @RequestBody Product product);
+}
+
+```
+
+Instruct Spring to scan for Feignclients using the `@EnableFeignClients` annotation.
+
+```java
+@SpringBootApplication
+@ComponentScan(basePackages = "com.indra.telco")
+@EnableFeignClients(basePackages = "com.indra.telco.product")
+public class MyappApplication {
+	public static void main(String[] args) {
+		SpringApplication.run(MyappApplication.class, args);
+	}
+}
+```
+
+Just use it
+
+```
+@ResponseBody
+@PostMapping("/echoWithRestProxy")
+public Product restProxyGetProduct(@RequestBody Product inputProduct){
+        logger.info("executing /echoWithRestProxy");
+        return productProxy.getProduct("fake request Id", inputProduct);
+}
+```
 
 
 
