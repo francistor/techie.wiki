@@ -32,6 +32,7 @@ Java Development
 * [Notes for API Security in Action](https://github.com/francistor/techie/wiki/1001.-Notes-for-API-Security-in-action)
 * [Spring Basics](https://github.com/francistor/techie/wiki/Spring-Basics)
 * [Spring Web](https://github.com/francistor/techie/wiki/Spring-Web)
+* [Spring Database](https://github.com/francistor/techie/wiki/Spring-database)
 
 OpenTelemetry / Jaeger
 * [Instrumenting Go applicaton with Jaeger](https://github.com/francistor/techie/wiki/1002.-Instrumenting-go-application-with-Jaeger)
