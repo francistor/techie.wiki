@@ -243,7 +243,7 @@ public class MyappApplication {
 
 Just use it
 
-```
+```java
 @ResponseBody
 @PostMapping("/echoWithRestProxy")
 public Product restProxyGetProduct(@RequestBody Product inputProduct){
