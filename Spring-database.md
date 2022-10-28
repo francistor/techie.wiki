@@ -21,7 +21,7 @@ And for the database to use. In the examples that follow, h2 is used.
 </dependency>
 ```
 
-### Default files
+### Configuration
 
 The database access properties are configured in `application.properties`. This is useful if there is only one database. Otherwise a specific Datsource must be used (see later). The following example is for h2
 
@@ -34,6 +34,8 @@ spring.h2.console.enabled=true
 ```
 
 Upon initialization of the application, the .sql in `resources/schema.sql` is executed automatically. Since the data in h2 configured as in memory database disappears after each initializtion, `spring.sql.init.mode=always` is appropriate.
+
+The example above shows a property to enable the h2 console, which will be accessible at `http://localhost:8080/h2-console`.
 
 ### Model object
 
