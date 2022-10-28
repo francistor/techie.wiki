@@ -95,7 +95,7 @@ If an auto-generated id is to be returned, things are a little more complicated.
 
 Unless a very simple thing needs to be done, a RowMapper object is required.
 
-```
+```java
 public Optional<Client> findClientById(int clientId){
 
         String sql = "SELECT ClientId, ExternalClientId, ContractId, PersonalId, SecondaryId, ISP, BillingCycle, PlanName, BlockingStatus, PlanOverride, PlanOverrideExpDateUTC, AddonProfileOverride, AddonProfileOverrideExpDateUTC, CampaignProfile, CampaignExpDateUTC " +
