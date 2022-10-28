@@ -93,5 +93,43 @@ If an auto-generated id is to be returned, things are a little more complicated.
 
 ### Reading
 
+Unless a very simple thing needs to be done, a RowMapper object is required.
+
+```
+public Optional<Client> findClientById(int clientId){
+
+        String sql = "SELECT ClientId, ExternalClientId, ContractId, PersonalId, SecondaryId, ISP, BillingCycle, PlanName, BlockingStatus, PlanOverride, PlanOverrideExpDateUTC, AddonProfileOverride, AddonProfileOverrideExpDateUTC, CampaignProfile, CampaignExpDateUTC " +
+        "FROM clients where ClientId = ?";
+
+        RowMapper<Client> clientRowMapper = (r, i) -> {
+            Client client = new Client();
+
+            client.setClientId(r.getInt("ClientId"));
+            client.setExternalClientId(r.getString("ExternalClientId"));
+            client.setContractId((r.getString("ContractId")));
+            client.setPersonalId(r.getString("PersonalId"));
+            client.setSecondaryId(r.getString("SecondaryId"));
+            client.setISP(r.getString("ISP"));
+            client.setBillingCycle(r.getInt("BillingCycle"));
+            client.setPlanName(r.getString("PlanName"));
+            client.setBlockingStatus(r.getInt("BlockingStatus"));
+            client.setPlanOverride(r.getString("PlanOverride"));
+            var poed = r.getTimestamp("PlanOverrideExpDateUTC");
+            client.setPlanOverrideExpDateUTC(poed == null ? null : poed.toInstant());
+            client.setAddonProfileOverride(r.getString("AddonProfileOverride"));
+            var aoed = r.getTimestamp("AddonProfileOverrideExpDateUTC");
+            client.setAddonProfileOverrideExpDateUTC(aoed == null ? null : aoed.toInstant());
+            client.setCampaignProfile(r.getString("CampaignProfile"));
+            var ced = r.getTimestamp("CampaignExpDateUTC");
+            client.setCampaignExpDateUTC(ced == null ? null : ced.toInstant());
+
+            return client;
+        };
+
+        var clientList = jdbc.query(sql, clientRowMapper, clientId); 
+        if(clientList.size() == 0) return Optional.empty(); else return Optional.of(clientList.get(0));
+    }
+```
+
 
 
