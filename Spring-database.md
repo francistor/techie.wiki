@@ -131,5 +131,31 @@ public Optional<Client> findClientById(int clientId){
     }
 ```
 
+### Schema used
+
+```sql
+CREATE TABLE IF NOT EXISTS clients (
+    ClientId INT AUTO_INCREMENT PRIMARY KEY,
+    ExternalClientId VARCHAR(64) NOT NULL,
+    ContractId VARCHAR(64),
+    PersonalId VARCHAR(64),
+    SecondaryId VARCHAR(64),
+    ISP VARCHAR(32),
+    BillingCycle INT,
+    PlanName VARCHAR(32) NOT NULL,
+    BlockingStatus INT NOT NULL,
+    PlanOverride VARCHAR(64),
+    PlanOverrideExpDateUTC TIMESTAMP,
+    AddonProfileOverride VARCHAR(64),
+    AddonProfileOverrideExpDateUTC TIMESTAMP,
+    CampaignProfile VARCHAR(64),
+    CampaignExpDateUTC TIMESTAMP
+);
+
+CREATE UNIQUE INDEX ClientsExternalClientId_idx ON clients (ExternalClientId);
+CREATE INDEX ClientsContractId_idx ON clients (ContractId);
+CREATE INDEX ClientsPersonalId_idx ON clients (PersonalId);
+```
+
 
 
