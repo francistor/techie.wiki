@@ -33,6 +33,7 @@ Java Development
 * [Spring Basics](https://github.com/francistor/techie/wiki/Spring-Basics)
 * [Spring Web](https://github.com/francistor/techie/wiki/Spring-Web)
 * [Spring Database](https://github.com/francistor/techie/wiki/Spring-database)
+* [Spring web testing](https://github.com/francistor/techie/wiki/Spring-web-testing)
 
 OpenTelemetry / Jaeger
 * [Instrumenting Go applicaton with Jaeger](https://github.com/francistor/techie/wiki/1002.-Instrumenting-go-application-with-Jaeger)
