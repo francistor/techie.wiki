@@ -151,7 +151,7 @@ public class MyUserDetailsService implements UserDetailsService {
 
 Implements that standard interface using the services above.
 
-```
+```java
 @Service
 public class AuthenticationProviderService implements AuthenticationProvider{
 
