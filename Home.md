@@ -12,6 +12,7 @@ Kubernetes
 
 Software installs
 * [Postgres](https://github.com/francistor/techie/wiki/401.-Postgresql-setup-and-commands)
+* [Mysql](https://github.com/francistor/techie/wiki/Mysql)
 * [Harbor](https://github.com/francistor/techie/wiki/402.-Harbor)
 * [Ndb](https://github.com/francistor/techie/wiki/403.-Mysql-cluster-NDB)
 * [OpenLDAP](https://github.com/francistor/techie/wiki/OpenLdap)
