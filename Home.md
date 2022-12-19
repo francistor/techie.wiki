@@ -36,6 +36,7 @@ Java Development
 * [Spring Database](https://github.com/francistor/techie/wiki/Spring-database)
 * [Spring web testing](https://github.com/francistor/techie/wiki/Spring-web-testing)
 * [Spring web security](https://github.com/francistor/techie/wiki/Spring-Security-(Web-application))
+* [Spring authorization server](https://github.com/francistor/techie/wiki/Spring-Authorization-Server)
 
 OpenTelemetry / Jaeger
 * [Instrumenting Go applicaton with Jaeger](https://github.com/francistor/techie/wiki/1002.-Instrumenting-go-application-with-Jaeger)
