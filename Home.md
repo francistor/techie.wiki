@@ -40,3 +40,6 @@ Java Development
 
 OpenTelemetry / Jaeger
 * [Instrumenting Go applicaton with Jaeger](https://github.com/francistor/techie/wiki/1002.-Instrumenting-go-application-with-Jaeger)
+
+NSO
+* [Getting starged](https://github.com/francistor/techie/wiki/NSO-Getting-started)
