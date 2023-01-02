@@ -86,6 +86,28 @@ with ncs.maapi.single_write_trans('admin', 'python') as t:
 	t.apply()
 ```
 
+Instead of directly applying the configuration, do a dry run and then apply
+
+```
+with ncs.maapi.single_write_trans('admin', 'python') as t:
+	root = ncs.maagic.get_root(t)
+	ex1_device = root.devices.device['ex1']
+	ex1_config = ex1_device.config
+	dns_server_list = ex1_config.sys.dns.server
+	dns_server_list.create("1.1.1.1")
+	
+	# Use the params object for dry running
+	params = t.get_params()
+	params.dry_run_native()
+	result = t.apply_params(True, params)
+	
+	# Show what will be done
+	print(result['device']['ex1'])
+	
+	# Apply
+	t.apply_params(True, t.get_params())
+```
+
 
 
 
