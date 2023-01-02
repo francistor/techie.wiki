@@ -9,6 +9,8 @@ Check the NSO status `ncs --status|grep status`
 Start network simulator `ncs-netsim start`
 Stop network simulator `ncs-netsim stop`
 
+Normally, the example directories may be cleaned with `make clean all`
+
 ### Setup
 
 Source the ncsrc file in the home of the NSO installation.
