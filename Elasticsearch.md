@@ -119,9 +119,13 @@ curl -H "Content-Type: application/json" -X POST http://localhost:9200/cdr*/_sea
       }
    }
 }'
-
+```
 
 ## Look for data using Kibana
 
 The URL is `http://<server-name>:5601`
+
+Go to "Analytics", "Discover" and then create a query.
+
+
 
