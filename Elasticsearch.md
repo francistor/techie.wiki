@@ -71,8 +71,57 @@ curl http://localhost:9200
 
 ### Index management
 
+Get all indices `curl http://localhost:9200/_aliases?pretty=true` or `curl http://localhost:9200/_cat/indices`
+
 ### Insert document
+
+There are many possibilities. One of them is POST with Content-Type "application/json" to the endpoint `<index-name>/_doc`. If no `_id` is specified, Elasticsearch will create one. Elasticsearch will create a version if not specified. You can specify a version externally, using version_type=external, and the document will be updated only if the new version is higher.
+
+```
+curl -X POST http://localhost:9200/cdr-manual/_doc -H "Content-Type: application/json" -d '{"AcctSessionId": "acct-session-id-1"}'
+```
 
 ### Search document
 
+The simplest way is using Lucene query syntax in a q query string. For instance, simply getting documents which contain any field which contains a specific value such as "LegacyClientId-1", across all indices
+
+```
+curl http://localhost:9200/_all/_search?q=LegacyClientId-1
+```
+
+If the search is to be done in a specific field
+
+```
+curl http://localhost:9200/_all/_search?q=ClientId:LegacyClientId-1
+```
+
+Using elastic query syntax (DSL) requires a post. For text queries
+
+```
+curl -H "Content-Type: application/json" -X POST http://localhost:9200/cdr*/_search -d '
+{
+   "query":{
+      "match" : {
+         "ClientId":"LegacyClientId-1"
+      }
+   }
+}'
+```
+
+For number queries
+
+```
+curl -H "Content-Type: application/json" -X POST http://localhost:9200/cdr*/_search -d '
+{
+   "query":{
+      "term" : {
+         "BytesUp":0
+      }
+   }
+}'
+
+
 ## Look for data using Kibana
+
+The URL is `http://<server-name>:5601`
+
