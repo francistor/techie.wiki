@@ -9,7 +9,7 @@ Kubernetes
 * [Kubernetes Network Performance](https://github.com/francistor/techie/wiki/304.-Kubernetes-Network-Performance)
 * [Ephemeral container in Kubernetes](https://github.com/francistor/techie/wiki/305.-Ephemeral-container-in-Kubernetes)
 * [Charmed Kubernetes installation caveats](https://github.com/francistor/techie/wiki/306.-Charmed-Kubernetes-installation)
-* [Execute command in pod Linux namespace] (https://github.com/francistor/techie/wiki/Execute-command-in-pod-Linux-namespace)
+* [Execute command in pod Linux namespace](https://github.com/francistor/techie/wiki/Execute-command-in-pod-Linux-namespace)
 
 Software installs
 * [Postgres](https://github.com/francistor/techie/wiki/401.-Postgresql-setup-and-commands)
