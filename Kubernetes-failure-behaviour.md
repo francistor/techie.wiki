@@ -4,9 +4,9 @@ Create a deployment with the contents in `simple-deployment.yaml`.
 
 It will spin up three replicas. Now, stop one of the virtual machines for worker. For instance, `vm4`.
 
-Almost immediately, the node will show a status as NotReady, but the deployment will still show 3 replicas, one of them in `vm4`.
+Almost immediately, the node will show a status as `NotReady`, but the deployment will still show 3 replicas, one of them in `vm4`.
 
-If the pods are monitored with --watch, you can see that after a few minutes (around five), the pod is moved to `Terminating` state and another instance is created in another worker. The pod stays in `Terminating` state until the old worker node is up again
+If the pods are monitored with `--watch`, you can see that after a few minutes (around five), the pod is moved to `Terminating` state and another instance is created in another worker. The pod stays in `Terminating` state until the old worker node is up again.
 
 ```
 francisco@h2:~/techie/k8s-installer$ kubectl get pods -o wide --watch
