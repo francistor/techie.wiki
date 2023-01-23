@@ -10,6 +10,7 @@ Kubernetes
 * [Ephemeral container in Kubernetes](https://github.com/francistor/techie/wiki/305.-Ephemeral-container-in-Kubernetes)
 * [Charmed Kubernetes installation caveats](https://github.com/francistor/techie/wiki/306.-Charmed-Kubernetes-installation)
 * [Execute command in pod Linux namespace](https://github.com/francistor/techie/wiki/Execute-command-in-pod-Linux-namespace)
+* [Kubernetes failure behaviour](https://github.com/francistor/techie/wiki/Kubernetes-failure-behaviour)
 
 Software installs
 * [Postgres](https://github.com/francistor/techie/wiki/401.-Postgresql-setup-and-commands)
