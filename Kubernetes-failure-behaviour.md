@@ -75,5 +75,19 @@ simple-statefulset.default.svc.cluster.local	service = 0 50 80 simple-statefulse
 
 DNS reacts to pods being available as soon as the node is down, not when the pod state is `Terminating`.
 
+## Stopping and starting a node
+
+After the node is back, it will have a taint preventing the scheduling of pods
+
+```
+Taints:             node.kubernetes.io/unschedulable:NoSchedule
+```
+
+It has to be removed with `kubectl uncordon <node-name>`
+
+This prevents for instance a Ceph three node cluster to recover gracefully from a node shutdown. 
+
+
+
 
 
