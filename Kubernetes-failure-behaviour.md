@@ -73,3 +73,7 @@ simple-statefulset.default.svc.cluster.local	service = 0 50 80 simple-statefulse
 simple-statefulset.default.svc.cluster.local	service = 0 50 80 simple-statefulset-2.simple-statefulset.default.svc.cluster.local
 ```
 
+DNS reacts to pods being available as soon as the node is down, not when the pod state is `Terminating`.
+
+
+
