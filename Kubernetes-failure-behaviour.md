@@ -26,3 +26,46 @@ test-simple-deployment-ccd5f9d6b-k7cxm   1/1     Running             0          
 ```
 
 ## Statefulset status during node failure
+
+Create a statefulset using `simple-statefulset.yaml`.
+
+It will also spin up three replicas. Let's stop one of the virtual machines. After a few minutes, the status of the affected pod is `Terminating`, but no other pod will be created.
+
+```
+francisco@h2:~/techie/k8s-fault-tolerance$ kubectl get pods -o wide --watch
+NAME                   READY   STATUS    RESTARTS   AGE   IP               NODE   NOMINATED NODE   READINESS GATES
+simple-statefulset-0   1/1     Running   0          97s   10.251.64.224    vm4    <none>           <none>
+simple-statefulset-1   1/1     Running   0          97s   10.251.162.111   vm3    <none>           <none>
+simple-statefulset-2   1/1     Running   0          95s   10.251.185.224   vm2    <none>           <none>
+
+simple-statefulset-1   1/1     Running   0          2m32s   10.251.162.111   vm3    <none>           <none>
+simple-statefulset-1   1/1     Running   0          7m38s   10.251.162.111   vm3    <none>           <none>
+simple-statefulset-1   1/1     Terminating   0          7m38s   10.251.162.111   vm3    <none>           <none>
+
+```
+
+The DNS names of the pods are `<name-of-pod>.<name-of-governing-service>.<namespace>.svc.cluster.local`. Also, the DNS name `<name-of-governing-service>.<namespace>.svc.cluster.local` points to all available instances. The one that is terminating is not present
+
+```
+/ # nslookup simple-statefulset.default.svc.cluster.local
+Server:		10.252.0.10
+Address:	10.252.0.10:53
+
+
+Name:	simple-statefulset.default.svc.cluster.local
+Address: 10.251.185.224
+Name:	simple-statefulset.default.svc.cluster.local
+Address: 10.251.64.224
+```
+
+You can query for the member of the set asking for a SRV record, which will again show only the pods that are up
+
+```
+/ # nslookup -type=SRV simple-statefulset.default.svc.cluster.local
+Server:		10.252.0.10
+Address:	10.252.0.10:53
+
+simple-statefulset.default.svc.cluster.local	service = 0 50 80 simple-statefulset-0.simple-statefulset.default.svc.cluster.local
+simple-statefulset.default.svc.cluster.local	service = 0 50 80 simple-statefulset-2.simple-statefulset.default.svc.cluster.local
+```
+
