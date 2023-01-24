@@ -1,5 +1,7 @@
 ## Deployment status during node failure
 
+Summary: Pods are recreated
+
 Create a deployment with the contents in `simple-deployment.yaml`.
 
 It will spin up three replicas. Now, stop one of the virtual machines for worker. For instance, `vm4`.
@@ -26,6 +28,8 @@ test-simple-deployment-ccd5f9d6b-k7cxm   1/1     Running             0          
 ```
 
 ## Statefulset status during node failure
+
+Summary: Pods are NOT recreated
 
 Create a statefulset using `simple-statefulset.yaml`.
 
