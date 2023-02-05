@@ -173,7 +173,24 @@ It is necessary to remove the claimRef in order to allow the PV to be rebound ag
 kubectl patch pv pvc-9b970bdd-cead-4c63-920b-523041033546 -p '{"spec":{"claimRef":null}}'
 ```
 
-Now you can create again the PVC and the pod, and the original contents will be there.
+Now you can create a PVC that points directly to that volume, using the `volumeName` property. The `storageClassName` must match also the one in the original volume.
+
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+ name: mypvc
+spec:
+ storageClassName: rook-ceph-block-retain
+ volumeName: pvc-9b970bdd-cead-4c63-920b-523041033546
+ accessModes:
+ - ReadWriteOnce
+ resources:
+   requests:
+     storage: 1Gi
+```
+
+If you create a pod that used the PVC, it will have access to the original contents of the volume.
 
 
 
