@@ -7,6 +7,12 @@ Get the container id
 sudo crictl ps
 ```
 
+It may be necessary to tell crictl where the endpoints are
+
+```
+crictl config --set runtime-endpoint=unix:///run/containerd/containerd.sock --set image-endpoint=unix:///run/containerd/containerd.sock
+```
+
 ```
 # Ignoring the standard error, which prints ugly messages
 sudo crictl inspect --output go-template --template '{{.info.pid}}' 849bb2582d6e3 2>/dev/null
