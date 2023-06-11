@@ -103,11 +103,72 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter{
 }
 ```
 
-In the above examples, custom authentication providers are used directly, instead of invoking an authentication manager.
+In the above examples, custom authentication providers are used directly, instead of invoking an authentication manager. In reality, not even this part of Spring security needs to be used. Any piece of code that performs the authentication and throws a `BadCredentialsException` if necessary would do the trick.
 
-When the user is authenticated, an authentication object is stored in the SecurityContextHolder. The lines below are the relevant ones
+The only important part is, when the user is authenticated, an authentication object must be stored in the `SecurityContextHolder`. The lines below are the relevant ones
 
 ```java
 // Create authentication and set in the context
 SecurityContextHolder.getContext().setAuthentication(new OtpPasswordAuthentication(username, null, List.of(new SimpleGrantedAuthority("user"))));
 ```
+
+The custom `Authentication` object is like this
+
+```java
+public class OtpAuthentication extends UsernamePasswordAuthenticationToken {
+
+    public OtpAuthentication(Object principal, Object credentials) {
+        super(principal, credentials);
+    }
+
+    public OtpAuthentication(Object principal, Object credentials, Collection<? extends GrantedAuthority> authorities) {
+        super(principal, credentials, authorities);
+    }   
+}
+```
+
+### Configuration
+
+If we had really used the AuthenticationProviders and the AuthenticationManager, we should have registered them in the filterChain method, with
+
+```java
+http.authenticationProvider(usernamePasswordAuthenticationProvider).authenticationProvider(otpAuthenticationProvider);
+```
+
+The relevants parte of the configuration are the registration of the filters in the appropriate positions and force authorization of all requests.
+
+```java
+@Configuration
+public class SecurityConfig {
+
+    @Autowired
+    UsernamePasswordAuthenticationProvider usernamePasswordAuthenticationProvider;
+
+    @Autowired
+    OtpAuthenticationProvider otpAuthenticationProvider;
+
+    @Autowired
+    LoginAuthenticationFilter loginAuthenticationFilter;
+
+    @Autowired
+    JwtAuthenticationFilter jwtAuthenticationFilter;
+    
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+        // Register both authentication providers: shown above but not necessary here
+
+        // Disable crsf
+        http.csrf(c -> c.disable());
+
+        http.addFilterAt(loginAuthenticationFilter, BasicAuthenticationFilter.class);
+
+        http.addFilterAfter(jwtAuthenticationFilter, LoginAuthenticationFilter.class);
+
+        // Authenticate all requests
+        http.authorizeHttpRequests((authz) -> authz.anyRequest().authenticated());
+
+        return http.build();
+    }
+```
+
