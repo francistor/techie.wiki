@@ -10,9 +10,10 @@ The client_id and client_secret will be needed to configure in the web applicati
 
 Using an external identity server may be configured using the properties of the application. Here we are showing the hard way.
 
-Configure http security to use `auth2Login`, and create a `ClientRegistrationRepository` bean, for instance of type InMemory, holding an instance of a `ClientRegistration` with the appropriate parameters. The `.redirectURI` method must have as parameters the string shown in the code "{baseUrl}/{action}/oauth2/code/{registrationId}"
+Configure http security to use `auth2Login`, and create a `ClientRegistrationRepository` bean, for instance of type InMemory, holding an instance of a `ClientRegistration` with the appropriate parameters. The `.redirectURI` method must have as parameters the string shown in the code `"{baseUrl}/{action}/oauth2/code/{registrationId}"`
 
-```java@Configuration
+```java
+@Configuration
 public class AppConfiguration {
 
     @Bean
