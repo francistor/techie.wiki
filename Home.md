@@ -42,7 +42,7 @@ Java Development
 * [Spring web security: custom filters](https://github.com/francistor/techie/wiki/Spring-security:-custom-filters)
 * [Spring web security: OAuth2 client](https://github.com/francistor/techie/wiki/OAuth2-Client)
 * [Spring authorization server](https://github.com/francistor/techie/wiki/Spring-Authorization-Server)
-
+* [Spring SOAP](https://github.com/francistor/techie/wiki/Spring-SOAP)
 
 
 OpenTelemetry / Jaeger
