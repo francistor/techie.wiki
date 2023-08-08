@@ -189,7 +189,7 @@ Use this as plugin dependencies
 An additional dependency is needed for this plugin to work
 
 ```xml
-<!-- To avoid ackage javax.xml.bind.annotation does not exist -->
+<!-- To avoid package javax.xml.bind.annotation does not exist -->
 <dependency>
    <groupId>javax.xml.bind</groupId>
    <artifactId>jaxb-api</artifactId>
