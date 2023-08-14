@@ -1,4 +1,4 @@
-# Create a mysql instance in the local machine
+## Create a mysql instance in the local machine
 
 ```bash
 # Make sure the container does not exist already
@@ -88,7 +88,7 @@ docker exec mysql-main sh -c "
 \"| mysql -u root"
 ```
 
-# Create the VM in Google Cloud
+## Create the VM in Google Cloud
 
 Use a container optimized image. E2 Medium size (2GB) is enough for this experiment.
 
