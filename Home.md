@@ -7,6 +7,7 @@ Kubernetes
 * [Create an Storage class using Rook](https://github.com/francistor/techie/wiki/302.-Create-a-storage-class-for-the-Kubernetes-cluster-using-Rook)
 * [Accessing the Kubelet API from the outside. Metrics-Server](https://github.com/francistor/techie/wiki/303.-Accessing-the-kubelet-API-from-the-outside.-Metrics-server)
 * [Kubernetes Network Performance](https://github.com/francistor/techie/wiki/304.-Kubernetes-Network-Performance)
+* [Multus over VLAN interfaces](https://github.com/francistor/techie/wiki/Multus-over-VLAN-interfaces)
 * [Ephemeral container in Kubernetes](https://github.com/francistor/techie/wiki/305.-Ephemeral-container-in-Kubernetes)
 * [Charmed Kubernetes installation caveats](https://github.com/francistor/techie/wiki/306.-Charmed-Kubernetes-installation)
 * [Execute command in pod Linux namespace](https://github.com/francistor/techie/wiki/Execute-command-in-pod-Linux-namespace)
