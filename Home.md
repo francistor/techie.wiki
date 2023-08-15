@@ -53,4 +53,4 @@ NSO
 * [Configuration using both command line and python](https://github.com/francistor/techie/wiki/NSO-ncs-command-line-and-python-automation)
 
 Cloud
-*[Mysql replica in Google Cloud](https://github.com/francistor/techie/wiki/Mysql-replica-in-Google-Cloud)
+* [Mysql replica in Google Cloud](https://github.com/francistor/techie/wiki/Mysql-replica-in-Google-Cloud)
