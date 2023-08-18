@@ -56,3 +56,4 @@ NSO
 
 Cloud
 * [Mysql replica in Google Cloud](https://github.com/francistor/techie/wiki/Mysql-replica-in-Google-Cloud)
+* [Setup google cloud CLI](https://github.com/francistor/techie/wiki/Setup-google-cloud-client)
