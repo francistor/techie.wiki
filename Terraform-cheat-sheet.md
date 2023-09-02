@@ -113,12 +113,3 @@ resource "google_compute_firewall" "igor" {
 }
 
 ```
-
-User data script 
-
-```hcl
-
-```
-
-
-
