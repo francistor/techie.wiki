@@ -87,7 +87,7 @@ resource "google_compute_instance" "my_instance" {
 
   metadata_startup_script = <<-EOF
     #!/bin/bash
-
+    echo ${var.http_port}
     echo "do something here"
   EOF
 }
