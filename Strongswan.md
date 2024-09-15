@@ -28,3 +28,10 @@ sudo apt remove strongswan-starter strongswan-charon
 sudo apt install charon-systemd strongswan-swanctl
 ```
 
+## Configuration
+
+`https://docs.strongswan.org/docs/6.0/config/IKEv2.html#_site_to_site`
+`https://wiki.strongswan.org/projects/strongswan/wiki/Fromipsecconf`
+
+
+
