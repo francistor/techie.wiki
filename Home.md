@@ -22,6 +22,7 @@ Software installs
 * [Ndb](https://github.com/francistor/techie/wiki/403.-Mysql-cluster-NDB)
 * [OpenLDAP](https://github.com/francistor/techie/wiki/OpenLdap)
 * [Ubuntu with centralized authentication](https://github.com/francistor/techie/wiki/Ubuntu-with-centralized-authentication)
+* [Strongswan](https://github.com/francistor/techie/wiki/Strongswan)
 
 VMWare
 * [VMWare Installation](https://github.com/francistor/techie/wiki/601.-VMWare-installation)
