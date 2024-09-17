@@ -58,4 +58,7 @@ NSO
 Cloud
 * [Mysql replica in Google Cloud](https://github.com/francistor/techie/wiki/Mysql-replica-in-Google-Cloud)
 * [Using Bigquery from Go](https://github.com/francistor/techie/wiki/Using-Bigquery-from-go-client)
-* [Terraform Cheat Sheet](https://github.com/francistor/techie/wiki/Terraform-cheat-sheet)
+
+Cheatsheets
+* [Terraform](https://github.com/francistor/techie/wiki/Terraform-cheat-sheet)
+* [Elasticsearch] https://github.com/francistor/techie/wiki/Elasticsearch-Cheatsheet
