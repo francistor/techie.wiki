@@ -31,9 +31,24 @@ curl -k -u elastic:elastic123 -H "Content-Type: application/json" -X PUT https:/
 
 View index templates
 ```
-curl -k -u elastic:elastic123 -H "Content-Type: application/json" https://localhost:9200/_cat/templates
+curl -k -u elastic:elastic123 https://localhost:9200/_cat/templates
 ```
 Specific index template
 ```
-curl -k -u elastic:elastic123 -H "Content-Type: application/json" https://localhost:9200/_template/cdr_template
+curl -k -u elastic:elastic123  https://localhost:9200/_template/cdr_template
+```
+Get indices
+```
+curl -k -u elastic:elastic123 https://localhost:9200/_cat/indices
+```
+View an specific index settings
+```
+curl -k -u elastic:elastic123 https://192.168.122.8:9200/<index-name>
+```
+
+### Search
+
+CDR with a specific field value, e.g. NASPort is 17. Notice the wildcard
+```
+curl -k -u elastic:elastic123 https://192.168.122.8:9200/cdr*/_search?q=NASPort:17
 ```
