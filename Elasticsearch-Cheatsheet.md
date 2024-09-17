@@ -1,3 +1,8 @@
+### View certificate
+echo | \
+    openssl s_client -connect 192.168.122.8:9200 2>/dev/null | \
+    openssl x509 -text
+
 ### Health
 Cluster info
 ```
