@@ -61,4 +61,4 @@ Cloud
 
 Cheatsheets
 * [Terraform](https://github.com/francistor/techie/wiki/Terraform-cheat-sheet)
-* [Elasticsearch] https://github.com/francistor/techie/wiki/Elasticsearch-Cheatsheet
+* [Elasticsearch](https://github.com/francistor/techie/wiki/Elasticsearch-Cheatsheet)
