@@ -1,7 +1,9 @@
 ### Change kernel setting
 
+```
 printf "vm.max_map_count=262144\n" | sudo tee -a /etc/sysctl.conf
 sudo sysctl -w vm.max_map_count=262144
+```
 
 ### View certificate
 
