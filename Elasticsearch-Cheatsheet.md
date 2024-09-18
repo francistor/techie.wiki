@@ -17,6 +17,11 @@ Cluster info
 curl -k -u elastic:elastic123 https://localhost:9200/
 ```
 
+Nodes
+```
+curl -k -u elastic:elastic123 https://localhost:9200/_cat/nodes
+```
+
 Cluster health
 ```
 curl -k -u elastic:elastic123 https://localhost:9200/_cluster/health
