@@ -18,6 +18,7 @@ Software installs
 * [Mysql](https://github.com/francistor/techie/wiki/Mysql)
 * [Mysql cluster NDB](https://github.com/francistor/techie/wiki/403.-Mysql-cluster-NDB)
 * [Elasticsearch and Kibana](https://github.com/francistor/techie/wiki/Elasticsearch)
+* [Elasticsearch cluster](https://github.com/francistor/techie/wiki/Elasticsearch-Cluster)
 * [Harbor](https://github.com/francistor/techie/wiki/402.-Harbor)
 * [Ndb](https://github.com/francistor/techie/wiki/403.-Mysql-cluster-NDB)
 * [OpenLDAP](https://github.com/francistor/techie/wiki/OpenLdap)
