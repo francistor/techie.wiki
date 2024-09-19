@@ -41,9 +41,11 @@ docker cp elastic-cert:/usr/share/elasticsearch/elasticsearch-ssl-http.zip . && 
 The following command shows how to launch a container
 
 ```
+# Master node
 docker run --name elastic8-db --network host \
     -e "discovery.type=multi-node" \
     -e "discovery.seed_hosts=192.168.122.8,192.168.122.9" \
+    -e "network.host=192.168.122.8" \
     -e "node.name=vm8" \
     -e "node.roles=master,data" \
     -e "ELASTIC_PASSWORD=elastic123" \
@@ -58,7 +60,29 @@ docker run --name elastic8-db --network host \
     -e "xpack.security.http.ssl.keystore.path=/usr/share/elasticsearch/config/http.p12" \
     -e "xpack.security.transport.ssl.keystore.path=/usr/share/elasticsearch/config/elastic-certificates.p12" \
     -d docker.elastic.co/elasticsearch/elasticsearch:8.15.1
+
+# Secondary node
+docker run --name elastic8-db --network host \
+    -e "discovery.type=multi-node" \
+    -e "discovery.seed_hosts=192.168.122.8,192.168.122.9" \
+    -e "network.host=192.168.122.9" \
+    -e "node.name=vm9" \
+    -e "node.roles=data" \
+    -e "ELASTIC_PASSWORD=elastic123" \
+    -e "xpack.security.http.ssl.enabled=true" \
+    -e "xpack.security.transport.ssl.enabled=true" \
+    -e "xpack.security.http.ssl.verification_mode=certificate" \
+    -e "xpack.security.transport.ssl.verification_mode=certificate" \
+    --mount type=bind,source=$HOME/elastic-certificates.p12,target=/usr/share/elasticsearch/config/elastic-certificates.p12 \
+    --mount type=bind,source=$HOME/elasticsearch/vm9/http.p12,target=/usr/share/elasticsearch/config/http.p12\
+    -e "xpack.security.http.ssl.truststore.path=/usr/share/elasticsearch/config/http.p12" \
+    -e "xpack.security.transport.ssl.truststore.path=/usr/share/elasticsearch/config/elastic-certificates.p12" \
+    -e "xpack.security.http.ssl.keystore.path=/usr/share/elasticsearch/config/http.p12" \
+    -e "xpack.security.transport.ssl.keystore.path=/usr/share/elasticsearch/config/elastic-certificates.p12" \
+    -d docker.elastic.co/elasticsearch/elasticsearch:8.15.1
 ```
 
 For some reason, the truststore cannot be made to work with the CA file. In reality, we could use the `http.p12` or the `elastic-certificates.p12` for both http and transport if using `xpack.security.http.ssl.verification_mode=certificate`, which does not validate the host name or IP address.
+
+The bind address must be specified if multiple interfaces so that discovery process works.
 
