@@ -45,6 +45,7 @@ The following command shows how to launch a container
 docker run --name elastic8-db --network host \
     -e "discovery.type=multi-node" \
     -e "discovery.seed_hosts=192.168.122.8,192.168.122.9" \
+    -e "cluster.initial_master_nodes=vm8" \
     -e "network.host=192.168.122.8" \
     -e "node.name=vm8" \
     -e "node.roles=master,data" \
@@ -82,7 +83,13 @@ docker run --name elastic8-db --network host \
     -d docker.elastic.co/elasticsearch/elasticsearch:8.15.1
 ```
 
-For some reason, the truststore cannot be made to work with the CA file. In reality, we could use the `http.p12` or the `elastic-certificates.p12` for both http and transport if using `xpack.security.http.ssl.verification_mode=certificate`, which does not validate the host name or IP address.
+For some reason, the truststore cannot be made to work with the CA file. 
 
-The bind address must be specified if multiple interfaces so that discovery process works.
+We could use the `http.p12` or the `elastic-certificates.p12` for both http and transport if using `xpack.security.http.ssl.verification_mode=certificate`, which does not validate the host name or IP address, but in the example we are using a common one (`elastic-certificates.p12`) for the transport an a node specific one (`http.12`) for the http.
+
+The bind address must be specified if multiple interfaces so that discovery process works using `network.host`.
+
+The variable `cluster.initial_master_nodes` must be configured only in the master node.
+
+In a two node cluster, it is important to have only one master eligible node, to avoid split brain. This is configured by setting the roles with `node.roles`.
 
