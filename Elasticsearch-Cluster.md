@@ -99,7 +99,7 @@ The variable `cluster.initial_master_nodes` must be configured only in the maste
 
 In a two node cluster, it is important to have only one master eligible node, to avoid split brain. This is configured by setting the roles with `node.roles`.
 
-## Recovery of data if master is loss
+## Recovery of data if master is lost
 
 In a setup with two nodes but only one master eligible node, if the master is loss, the data node becomes unusable. If the secondary is booted again with the same `path.data` it will try to join the old UID of the cluster anyway, which will not succeed.
 
