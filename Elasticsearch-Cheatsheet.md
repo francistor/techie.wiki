@@ -41,13 +41,21 @@ curl -k -u elastic:elastic123 -H "Content-Type: application/json" -X PUT https:/
 
 ### View configuration
 
-View index templates
+View templates (legacy)
 ```
 curl -k -u elastic:elastic123 https://localhost:9200/_cat/templates
 ```
-Specific index template
+Specific template (legacy)
 ```
 curl -k -u elastic:elastic123  https://localhost:9200/_template/cdr_template
+```
+View index templates
+```
+curl -k -u elastic:elastic123  https://localhost:9200/_index_template | jq '.index_templates[].name'
+```
+Specific index template
+```
+curl -k -u elastic:elastic123  https://localhost:9200/_index_template/cdr_template
 ```
 Get indices
 ```
