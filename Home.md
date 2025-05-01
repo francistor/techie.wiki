@@ -31,7 +31,7 @@ VMWare
 
 Networking
 * [FRR](https://github.com/francistor/techie/wiki/701.-FRR)
-* [Containerlab)(https://github.com/francistor/techie/wiki/Containerlab)
+* [Containerlab](https://github.com/francistor/techie/wiki/Containerlab)
 
 Openssl
 * [Generate certificate and key for https server](https://github.com/francistor/techie/wiki/901.-OpenSSL)
