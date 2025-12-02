@@ -49,6 +49,8 @@ Java Development
 * [Spring authorization server](https://github.com/francistor/techie/wiki/Spring-Authorization-Server)
 * [Spring SOAP](https://github.com/francistor/techie/wiki/Spring-SOAP)
 
+Python
+* [Python virtual environment](https://github.com/francistor/techie/wiki/Python-venv)
 
 OpenTelemetry / Jaeger
 * [Instrumenting Go applicaton with Jaeger](https://github.com/francistor/techie/wiki/1002.-Instrumenting-go-application-with-Jaeger)
