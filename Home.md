@@ -2,6 +2,9 @@ KVM
 * [Grow the disk of a KVM Disk](https://github.com/francistor/techie/wiki/101.-Grow-the-disk-of-a-KVM-VM)
 * [Virtual machines scripted creation](https://github.com/francistor/techie/wiki/102.-Virtual-machines-scripted-creation)
 
+OKD
+* [Setup] (https://github.com/francistor/techie/wiki/101.-Grow-the-disk-of-a-KVM-VM)
+
 Kubernetes
 * [Setup a Kubernetes cluster on bare virtual machines](https://github.com/francistor/techie/wiki/301.-Setup-a-Kubernetes-cluster-on-bare-virtual-machines)
 * [Create an Storage class using Rook](https://github.com/francistor/techie/wiki/302.-Create-a-storage-class-for-the-Kubernetes-cluster-using-Rook)
