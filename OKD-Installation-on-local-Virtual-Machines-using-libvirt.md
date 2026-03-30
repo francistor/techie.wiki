@@ -71,7 +71,7 @@ The machines are:
 
 Create the network using `virsh net-define openshift-network.xml` followed by `virsh net-autostart openshift` and `virsh net-start openshift`.
 
-## Installation of the bastion host
+## Installation of the bastion virtual machine
 
 A machine out of the Kubernetes cluster is needed for DNS and a load balancer.
 
@@ -297,6 +297,10 @@ The validity of the configuration file may be tested with `/usr/sbin/haproxy -c 
 Reload the configuration with `sudo systemctl restart haproxy`.
 
 The status of the load balancing pools can be checked in the URL `http://bastion:9000/stats`
+
+## Preparation of the images for the Kubernetes virtual machines
+
+
 
 
 
