@@ -105,6 +105,53 @@ The configuration of bind is as follows. First, the global configuration file in
 * Include an additional file with the zone definitions for our domain, which will be `franciscocardosogil.me`, adding at the end of the file `
 include "/etc/named/named.conf.local";`
 
+In the `/etc/named/named.conf.local`, the files with the zone entries are defined, one for the A records and another for the reverse resolution (PTR records)
+
+```
+zone "franciscocardosogil.me" {
+	type master;
+	file "/var/named/zones/db.franciscocardosogil.me";
+};
+
+zone "123.168.192.in-addr.arpa" {
+	type master;
+	file "/var/named/zones/db.192.168.123";
+};
+```
+
+In the forward resolution zone file, in `/var/named/zones/db.franciscocardosogil.me`, the following entries are required. The names `controlX` and `workerX` must match the specification in the `install-config.yaml` file that will be described later, as well as the name of the cluster, which in our case is `mycluster`.
+
+```
+$TTL    604800
+@       IN      SOA     bastion.franciscocardosogil.me. admin.franciscocardosogil.me. (
+                  1     ; Serial
+             604800     ; Refresh
+              86400     ; Retry
+            2419200     ; Expire
+             604800     ; Negative Cache TTL
+)
+
+; name servers - NS records
+  IN      NS     bastion 
+
+; name servers - A records
+bastion.franciscocardosogil.me.     IN      A       192.168.123.2
+bootstrap.franciscocardosogil.me.   IN	    A	    192.168.123.3	 
+control0.franciscocardosogil.me.    IN      A       192.168.123.4
+control1.franciscocardosogil.me.    IN      A       192.168.123.5
+control2.franciscocardosogil.me.    IN      A       192.168.123.6
+worker0.franciscocardosogil.me.     IN      A       192.168.123.7
+worker1.franciscocardosogil.me.     IN      A       192.168.123.8
+
+api.mycluster.franciscocardosogil.me.				 IN    A   192.168.123.2 
+api-int.mycluster.franciscocardosogil.me.			 IN    A   192.168.123.2 
+*.apps.mycluster.franciscocardosogil.me.    			 IN    A   192.168.123.2 
+etcd-0.mycluster.franciscocardosogil.me.    			 IN    A   192.168.123.4
+etcd-1.mycluster.franciscocardosogil.me.    			 IN    A   192.168.123.5 
+etcd-2.mycluster.franciscocardosogil.me.    			 IN    A   192.168.123.6 
+console-openshift-console.apps.mycluster.franciscocardosogil.me. IN    A   192.168.123.2 
+oauth-openshift.apps.mycluster.franciscocardosogil.me.     	 IN    A   192.168.123.2 
+```
 
 
 
