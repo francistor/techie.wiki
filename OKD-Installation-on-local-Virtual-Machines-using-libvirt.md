@@ -8,3 +8,68 @@ The full scripts are located in the (private) `francistor/okd github` repository
 
 OKD is the uptream project for Red Hat Openshift. It can be installed in many different ways. Here we are following the procedure in `https://docs.okd.io/latest/installing/installing_bare_metal/upi/installing-bare-metal.html`, which describes the steps to follow when using bare metal machines (as opposed to using cloud resources) and provisioned by the user (as opposed to being created by the OKD installer). The purpose of this document is to have a simpler version of the procedure, targeted at a specific use case: a local environment with some virtual machines created using Linux Virtualization (libvirrt).
 
+## High level summary
+
+The virtual machines are created using libvirt.
+
+We use the utility `openshift-installer` to get the name of the base image to download for the virtual machines on top of which OKD will operate. In latest versions, it is some Centos Stream.
+
+First, a machine to host DNS and HAProxy is created. Then `openshift-installer` is used to create the ignition files for a bootstrap machine, three control nodes and one worker. This requires the specification of some cluster parameters in an `install-config.yaml` file. The machines are created with those ignition files and the software is autoinstalled on each one of them after rebooting. The process can be monitored with `openshift-installer` and, when the bootstrap is finished, the bootstrap machine can be deleted.
+
+## Preparation of the host
+
+We are assuming here that the host is a laptop with some Linux as the operating system. The code samples have been tested with Ubuntu. 64MB of RAM are required.
+
+The packages for Linux virtualization are required
+
+```bash
+# Install packages
+sudo apt install qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils virt-manager
+
+# Make current user member of the kvm group
+sudo adduser $(whoami) kvm
+# Make it apply in the current session for convenience
+newgrp kvm
+```
+
+As well as utilities for creation of virtual machines
+
+```bash
+sudo apt -y install libguestfs-tools
+```
+
+A libvirt network different than the default one is used, using the following definition which uses the `192.168.123.0/24 network and assigns fixed IP addresses and hostnames to the machines based on its MAC address.
+
+TODO: Check if the hostname is relevant for the installation.
+
+```xml
+<network connections='10'>
+  <name>openshift</name>
+  <forward mode='open'>
+  </forward>
+  <bridge name='virbr2' stp='on' delay='0'/>
+  <ip address='192.168.123.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.123.2' end='192.168.123.100'/>
+      <host mac='be:be:ca:fe:00:02' name='bastion' ip='192.168.123.2'/>
+      <host mac='be:be:ca:fe:00:03' name='bootstrap' ip='192.168.123.3'/>
+      <host mac='be:be:ca:fe:00:04' name='control0' ip='192.168.123.4'/>
+      <host mac='be:be:ca:fe:00:05' name='control1' ip='192.168.123.5'/>
+      <host mac='be:be:ca:fe:00:06' name='control2' ip='192.168.123.6'/>
+      <host mac='be:be:ca:fe:00:07' name='worker0' ip='192.168.123.7'/>
+      <host mac='be:be:ca:fe:00:08' name='worker1' ip='192.168.123.8'/>
+    </dhcp>
+  </ip>
+</network>
+```
+
+The machines are:
+* `bastion` is the server hosting DNS and HAProxy
+* `boostrap` is a temporary machine for the installation process and can be removed at the end
+* `controlX` is the name for the Kubernetes control plane machines, where X can be 0, 1 or 2
+* `workerX` is the name for the Kubernetes workers, where X can be anything starting with 0
+
+Create the network using `virsh net-define openshift-network.xml` followed by `virsh net-autostart openshift` and `virsh net-start openshift`.
+
+
+
