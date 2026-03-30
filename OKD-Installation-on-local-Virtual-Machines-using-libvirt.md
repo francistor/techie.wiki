@@ -89,5 +89,23 @@ curl -L -o $HOME/images/rocky9.qcow2 https://dl.rockylinux.org/pub/rocky/9/image
 
 The instance is created using `virt-install` with some cloud-init data for configuration of the network and a non-root user. The creation script is located in `management-host/deploy-management-host.sh` (private) TODO: Test.
 
+### DNS installation
+
+The bastion host will use bind. It is installed using
+
+```bash
+sudo yum -y install bind
+```
+
+The configuration of bind is as follows. First, the global configuration file in `/etc/named.conf` in the default installation must be modified to:
+* In the `options` section
+  * Listen on all interfaces, instead of only the loopback, with `listen-on port 53 { any; };`
+  * Avoid dnssec validation, using `dnssec-validation no`;
+  * Optionally, forward requests for domains for which it is not authoritative with `forwarders { 8.8.8.8;}`. With the proposed integration with the `resolved` daemon (see later) this is not necessary, but will not hurt.
+* Include an additional file with the zone definitions for our domain, which will be `franciscocardosogil.me`, adding at the end of the file `
+include "/etc/named/named.conf.local";`
+
+
+
 
 
