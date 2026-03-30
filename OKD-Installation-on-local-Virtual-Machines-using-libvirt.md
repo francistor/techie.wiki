@@ -40,7 +40,7 @@ sudo apt -y install libguestfs-tools
 
 A libvirt network different than the default one is used, using the following definition which uses the `192.168.123.0/24 network and assigns fixed IP addresses and hostnames to the machines based on its MAC address.
 
-TODO: Check if the hostname is relevant for the installation.
+Notice that the hostnames assigned have to match what is specified in `install-config.yaml` (as well as the DNS entries).
 
 ```xml
 <network connections='10'>
@@ -154,6 +154,34 @@ oauth-openshift.apps.mycluster.franciscocardosogil.me.     	 IN    A   192.168.1
 ```
 To take the changes, use `sudo systemctl restart named`.
 
+The working of the DNS server may be checked with `dig`, both for forward and reverse resolution
+
+```bash
+# Forward
+dig +noall +answer @bastion bootstrap.franciscocardosogil.me
+
+# Reverse
+dig +noall +answer @bastion -x 192.168.123.3
+```
+
+### Integration with the DNS of the host
+
+The created virtual machines will use the DNS of the host. Instead of configuring another DNS may be using libvirt, what we do is to force the host DNS resolved daemon to forward the requests to our domain `franciscocardosogil.me` to our Bind server in the bastion host. To do that, create the file `/etc/systemd/resolved.conf.d/internal.conf` with the contents as follows (notice the `~`)
+
+```ini
+[Resolve]
+DNS=192.168.123.2
+Domains=~franciscocardosogil.me,~mycluster.franciscocardosogil.me
+```
+
+And restart the service with `systemctl restart systemd-resolved`
+
+Check that the forwarding works using dig without specifying a different DNS server
+
+```
+dig +noall +answer bootstrap.franciscocardosogil.me
+```
+
 ### Load balancer
 
 The bastion host will use HAProxy as a Load Balancer. It is installed using
@@ -263,6 +291,8 @@ backend ocp4_https_ingress_traffic_be
     server      infra0 192.168.123.7:443 check
     server      infra1 192.168.123.8:443 check
 ```
+
+The validity of the configuration file may be tested with `/usr/sbin/haproxy -c -V -f /etc/haproxy/haproxy.cfg`.
 
 Reload the configuration with `sudo systemctl restart haproxy`.
 
