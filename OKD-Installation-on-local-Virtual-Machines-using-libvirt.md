@@ -91,7 +91,7 @@ The instance is created using `virt-install` with some cloud-init data for confi
 
 ### DNS installation
 
-The bastion host will use bind. It is installed using
+The bastion host will use Bind as DNS server. It is installed using
 
 ```bash
 sudo yum -y install bind
@@ -152,6 +152,123 @@ etcd-2.mycluster.franciscocardosogil.me.    			 IN    A   192.168.123.6
 console-openshift-console.apps.mycluster.franciscocardosogil.me. IN    A   192.168.123.2 
 oauth-openshift.apps.mycluster.franciscocardosogil.me.     	 IN    A   192.168.123.2 
 ```
+To take the changes, use `sudo systemctl restart named`.
+
+### Load balancer
+
+The bastion host will use HAProxy as a Load Balancer. It is installed using
+
+```bash
+sudo yum -y install haproxy
+```
+
+The configuration file is located in `/etc/haproxy/haproxy.cfg`, and will define three load balancing instances, one for the Kubernetes API, another one for the machine configuration API, and another for the ports 80 and 443 of the workers. The contents are as follows
+
+```
+# Global settings
+# 
+# sudo setsebool -P haproxy_connect_any on
+# Check configuration with  /usr/sbin/haproxy -c -V -f /etc/haproxy/haproxy.cfg
+# Check detailed status with http://192.168.123.2:9000/stats
+#---------------------------------------------------------------------
+global
+    maxconn     20000
+    log         /dev/log local0 info
+    chroot      /var/lib/haproxy
+    pidfile     /var/run/haproxy.pid
+    user        haproxy
+    group       haproxy
+    daemon
+
+    # turn on stats unix socket
+    stats socket /var/lib/haproxy/stats
+
+#---------------------------------------------------------------------
+# common defaults that all the 'listen' and 'backend' sections will
+# use if not designated in their block
+#---------------------------------------------------------------------
+defaults
+    mode                    http
+    log                     global
+    option                  httplog
+    option                  dontlognull
+    option http-server-close
+    option forwardfor       except 127.0.0.0/8
+    option                  redispatch
+    retries                 3
+    timeout http-request    10s
+    timeout queue           1m
+    timeout connect         10s
+    timeout client          300s
+    timeout server          300s
+    timeout http-keep-alive 10s
+    timeout check           10s
+    maxconn                 20000
+
+listen stats
+    bind :9000
+    mode http
+    stats enable
+    stats uri /
+
+frontend ocp4_k8s_api_fe
+    bind :6443
+    default_backend ocp4_k8s_api_be
+    mode tcp
+    option tcplog
+
+backend ocp4_k8s_api_be
+    balance roundrobin
+    mode tcp
+    server      bootstrap 192.168.123.3:6443 check
+    server      master0 192.168.123.4:6443 check
+    server      master1 192.168.123.5:6443 check
+    server      master2 192.168.123.6:6443 check
+
+frontend ocp4_machine_config_server_fe
+    bind :22623
+    default_backend ocp4_machine_config_server_be
+    mode tcp
+    option tcplog
+
+backend ocp4_machine_config_server_be
+    balance roundrobin
+    mode tcp
+    server      bootstrap 192.168.123.3:22623 check
+    server      master0 192.168.123.4:22623 check
+    server      master1 192.168.123.5:22623 check
+    server      master2 192.168.123.6:22623 check
+
+frontend ocp4_http_ingress_traffic_fe
+    bind :80
+    default_backend ocp4_http_ingress_traffic_be
+    mode tcp
+    option tcplog
+
+backend ocp4_http_ingress_traffic_be
+    balance roundrobin
+    mode tcp
+    server      infra0 192.168.123.7:80 check
+    server      infra1 192.168.123.8:80 check
+
+frontend ocp4_https_ingress_traffic_fe
+    bind :443
+    default_backend ocp4_https_ingress_traffic_be
+    mode tcp
+    option tcplog
+
+backend ocp4_https_ingress_traffic_be
+    balance roundrobin
+    mode tcp
+    server      infra0 192.168.123.7:443 check
+    server      infra1 192.168.123.8:443 check
+```
+
+Reload the configuration with `sudo systemctl restart haproxy`.
+
+The status of the load balancing pools can be checked in the URL `http://bastion:9000/stats`
+
+
 
 
 
