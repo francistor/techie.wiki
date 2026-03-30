@@ -71,5 +71,23 @@ The machines are:
 
 Create the network using `virsh net-define openshift-network.xml` followed by `virsh net-autostart openshift` and `virsh net-start openshift`.
 
+## Installation of the bastion host
+
+A machine out of the Kubernetes cluster is needed for DNS and a load balancer.
+
+The DNS is used by the Kubernetes installer to assign the role to each machine. Some normalized names (see below) must be mapped to the assigned IP addresses, and reverse resolution must also work, so that each machine can know its role. This is the way Red Hat has wanted to do it, and that is all. 
+
+The load balancer is used to serve the Kubernetes API and an Openshift specific API know as Machine config. The load balancer pool for both includes first the bootstrap machine, and when only that machine is available all requests are directed to it. HAProxy is used.
+
+### Creation of the virtual machine for the bastion host
+
+We are using a rocky 9 instance. The qcow2 image can be downloaded using
+
+```
+curl -L -o $HOME/images/rocky9.qcow2 https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-GenericCloud-Base.latest.x86_64.qcow2
+```
+
+The instance is created using `virt-install` with some cloud-init data for configuration of the network and a non-root user. The creation script is located in `management-host/deploy-management-host.sh` (private) TODO: Test.
+
 
 
