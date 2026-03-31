@@ -3,7 +3,7 @@ KVM
 * [Virtual machines scripted creation](https://github.com/francistor/techie/wiki/102.-Virtual-machines-scripted-creation)
 
 OKD
-* [Setup](https://github.com/francistor/techie/wiki/OKD-Installation)
+* [Local installation with libvirt](https://github.com/francistor/techie/wiki/OKD-Installation-on-local-Virtual-Machines-using-libvirt)
 
 Kubernetes
 * [Setup a Kubernetes cluster on bare virtual machines](https://github.com/francistor/techie/wiki/301.-Setup-a-Kubernetes-cluster-on-bare-virtual-machines)
