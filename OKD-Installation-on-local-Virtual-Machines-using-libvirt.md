@@ -298,7 +298,37 @@ Reload the configuration with `sudo systemctl restart haproxy`.
 
 The status of the load balancing pools can be checked in the URL `http://bastion:9000/stats`
 
-## Preparation of the images for the Kubernetes virtual machines
+## Getting the Openshift command line tools
+
+We'll need the Openshift installer and the `oc` command, a replacement for `kubectl`.
+
+### Openshift installer and pull secret
+
+The openshift installer must be downloaded from `https://github.com/openshift/okd/releases`. This will define the version of OKD that will be installed.
+
+For this lab, after untar we'll move the executable (`openshift-install`) to the base directory of the project, so that it is executing using `./openshift-install`. It could be located anywhere, taking into account that some commands need a switch specifying the location of the configuration files, as `--dir`.
+
+This installation program requires a pull secret to retrieve images from a Red Hat repository. It seems that there are some public repos that could be used, but this option is not described here. To get the pull secret you need to be registered in Red Hat, which can be done even with a Google account. The relevant link is `https://console.redhat.com/openshift/install/pull-secret`. The contents of the pull secret will be used in the `install-config.yaml` file.
+
+### oc command line utility
+
+Download from `https://mirror.openshift.com/pub/openshift-v4/clients/oc/latest/`, and untar the file. We'll also assume that the executable is located in the base directory of the project.
+
+## Getting the base image for Kubernetes nodes
+
+The latest versions of OKD require that the nodes run Centos Stream.
+
+The concrete image to use is the one reported by the installation utility
+
+```bash
+IMAGE_URL=$($BASE_DIR/openshift-install coreos print-stream-json | jq .architectures.x86_64.artifacts.metal.formats.iso.disk.location -r)
+```
+That image must be downloaded.
+
+Now, there is a chicken and egg problem. The installation procedure requires to instantiate a virtual machine with the specified image and then run `coreos installer` passing an ignition URL. The problem is that in order to run that command, which eventually inject the specified public key, we need to login into the virtual machine. But the key is not yet injected.
+
+The solution is to create a customized .iso file which includes an ignition file with our public key, and use that image to boot and run `coreos installer`. The procedure to do so requires creating a butane file, converting to json and using the `iso ignition embed` command of the `coreos-installer` image to embed it. The process is described in a companion wiki page.
+
 
 
 
