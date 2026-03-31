@@ -329,9 +329,55 @@ Now, there is a chicken and egg problem. The installation procedure requires to 
 
 The solution is to create a customized .iso file which includes an ignition file with our public key, and use that image to boot and run `coreos installer`. The procedure to do so requires creating a butane file, converting to json and using the `iso ignition embed` command of the `coreos-installer` image to embed it. The process is described in a companion wiki page.
 
+## Preparing the cluster configuration and ignition files
 
+Now we must create an `install-config.yaml` configuration file for `openshift-install`, which will generate the ignition files for the Kubernetes nodes.
 
+```yaml
+apiVersion: v1
+baseDomain: franciscocardosogil.me
+compute:
+- hyperthreading: Enabled
+  # Must match the hostnames
+  name: worker
+  # Must be set to 0 in UPI
+  replicas: 0
+controlPlane:
+  hyperthreading: Enabled
+  # Must match the hostnames
+  name: control
+  replicas: 3
+metadata:
+  name: mycluster
+networking:
+  clusterNetwork:
+  - cidr: 10.100.0.0/14
+    hostPrefix: 23
+  networkType: OVNKubernetes
+  serviceNetwork:
+  - 172.30.0.0/16
+platform:
+  none: {}
+pullSecret: '{"auths":{"cloud.openshift.com":{"auth":"b3B..}}'
+sshKey: 'ssh-rsa AAAA..'
+```
 
+The key points to note here are the following:
+* The baseDomain must be the same in the DNS server
+* `compute.node` and `controlPlane.node` names must be consistent in this file, the hostnames assigned by libvirt and DNS. That is, you cannot use for instance `worker0` in one place and `compute0` in another.
+* The `metadata.name`, that is, the name of the cluster, must also be the same one used in DNS
+* The `pullSecret` is the one downloaded from the Red Hat portal
+* the `sshKey` will be injected to the `core` user of the virtual machines
+
+Copy the file to an empty directory that we'll name `ignition`, and execute the `openshift-install` utility, which will generate the ignition files
+
+```bash
+./openshift-install --dir ignition
+```
+
+Two important things to note here:
+* The directory must be empty, except for the `install-config.yaml` file. If reusing the directory from previous attempts, some of the hidden files will be used and spoil the installation. The utility generates certificates with very short validity that tend to be reused. Start fully empty, taking care of hidden files.
+* The utility will remove the `install-config.yaml` file. For this reason, it is important to keep a master copy in some other location.
 
 
 
