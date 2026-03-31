@@ -379,6 +379,41 @@ Two important things to note here:
 * The directory must be empty, except for the `install-config.yaml` file. If reusing the directory from previous attempts, some of the hidden files will be used and spoil the installation. The utility generates certificates with very short validity that tend to be reused. Start fully empty, taking care of hidden files.
 * The utility will remove the `install-config.yaml` file. For this reason, it is important to keep a master copy in some other location.
 
+## Publish the ignition files with an http server
+
+The ignition files created by `openshift-install` have to be available to the virtual machines using http. A simple python server can be run for that purpose. Assuming that we want to use port 8082 and the files are generated in `$HOME/okd/ignition`
+
+```bash
+python3 -m http.server 8082 --directory $HOME/okd/ignition
+```
+
+## Instantiate the bootstrap machine
+
+All the machines can be instantiated for instance using
+
+```bash
+  virt-install --name $NAME --memory $MEMORY --vcpus $CPUS \
+    --cdrom $HOME/images/$IMAGE_NAME_WITH_KEY \
+    --disk size=30 \
+    --os-variant centos-stream9 --virt-type kvm --network network=openshift,model=virtio,mac=be:be:ca:fe:00:$MACBYTE \
+    --import --console pty,target_type=serial --noautoconsole
+```
+
+The image will get the correct IP address, associated to the specified MAC, if the libvirt openshift network is defined as detailed above.
+
+After booting, execute the install process passing a parameter with the URL where the ignition files reside. That URL will specify a different file for the bootstrap machine, the control nodes and the workers. Since are using a customized iso file for creating the VM, we can ssh into it
+
+```bash
+ssh core@$BOOTSTRAP_IP_ADDRESS sudo coreos-installer install --ignition-url=http://192.168.123.1:8082/bootstrap.ign /dev/vda --insecure-ignition
+```
+
+Using `--insecure-ignition` relieves us from having to specify a hash of the file. `192.168.123.1` is an address of the host reachable by the virtual machines.
+
+The bootstrap machine will then be restarted. Wait until the exposed API is available, which can be checked by asking for `https://$BOOTSTRAP_IP_ADDRESS:6443/readyz` until 200 is returned.
+
+## Instantiate the control nodes
+
+
 
 
 
