@@ -24,7 +24,7 @@ passwd:
 # Convert butane file to ignition format
 docker run --pull=always --rm -i quay.io/coreos/butane:release --pretty --strict < $TMP_DIR/butane.fcct > $TMP_DIR/inject_key.ign
 ```
-Now, we copy the original .iso to another file 
+Now, we copy the original .iso to another file.
 
 ```bash
 IMAGE_NAME_WITH_KEY=$IMAGE_NAME.withkey
