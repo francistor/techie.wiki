@@ -413,6 +413,33 @@ The bootstrap machine will then be restarted. Wait until the exposed API is avai
 
 ## Instantiate the control nodes
 
+When the API exposed by the boostrap machine is available, the same process above must be followed for each one of the control nodes, specifying `master.ign` as the ignition file.
+
+## Wait for the installation to be completed
+
+The installation takes a long time, about 30 minutes.
+
+The following command can be used to wait for the installation of the control plane to finish
+
+```bash
+.openshift-install wait-for bootstrap-complete --dir <dir-for-ignition-files>
+```
+
+You can also check that the three backends for the kubernetes and machine config API are available visiting `http://bastion:9000/stats`.
+
+When the process is finished, the bootstrap machine must be stopped. This will also free some memory for the workers.
+
+## Creating a worker
+
+Follow again the same process for the workers, specifying `worker.ign` as the ignition file.
+
+During the process, some Certificate Signing Requests must be approved. All certificates can be approved using this command
+
+```bash
+oc get csr -o go-template='{{range .items}}{{if not .status}}{{.metadata.name}}{{"\n"}}{{end}}{{end}}' | xargs --no-run-if-empty $BASE_DIR/oc adm certificate approve
+```
+
+
 
 
 
