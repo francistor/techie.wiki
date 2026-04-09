@@ -33,14 +33,13 @@ spec:
 We should be able to login now, but it will not work because `oc` does not trust the certificate of the ingress that sends the requests to the Identity Provider. We must get its certificate and use it for the login
 
 ```
-# Get the CA of the ingress
+# Get the CA of the ingress (https://access.redhat.com/solutions/4505101)
 ./oc rsh -n openshift-authentication oauth-openshift-76b97dd656-2hx8p cat /run/secrets/kubernetes.io/serviceaccount/ca.crt > ingress-ca.crt
 
 # Explicitly use that CA
 ./oc login -u testuser --certificate-authority=ingress-ca.crt
 ```
 
-### Using Kubectl
 
 
  
