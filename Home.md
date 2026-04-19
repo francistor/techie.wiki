@@ -6,6 +6,7 @@ OKD
 * [Local installation with libvirt](https://github.com/francistor/techie/wiki/OKD-Installation-on-local-Virtual-Machines-using-libvirt)
 * [Injecting an ignition file into an .iso image](https://github.com/francistor/techie/wiki/Customize-.iso-image-with-Butane/_edit)
 * [Authenticating Users](https://github.com/francistor/techie/wiki/Authenticating-Users-in-OKD)
+* [Integrating Quay with Keycloak](https://github.com/francistor/techie/wiki/Integrating-Quay-with-Keycloak)
 
 Kubernetes
 * [Setup a Kubernetes cluster on bare virtual machines](https://github.com/francistor/techie/wiki/301.-Setup-a-Kubernetes-cluster-on-bare-virtual-machines)
