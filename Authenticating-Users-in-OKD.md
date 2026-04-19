@@ -40,6 +40,9 @@ We should be able to login now, but it will not work because `oc` does not trust
 ./oc login -u testuser --certificate-authority=ingress-ca.crt
 ```
 
+## Integrating with IODC using Keycloak
+
+### Keycloak setup
 
 
  
