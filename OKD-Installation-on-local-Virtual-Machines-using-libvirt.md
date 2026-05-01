@@ -389,7 +389,7 @@ python3 -m http.server 8082 --directory $HOME/okd/ignition
 
 ## Instantiate the bootstrap machine
 
-All the machines can be instantiated for instance using
+All the machines can be instantiated with
 
 ```bash
   virt-install --name $NAME --memory $MEMORY --vcpus $CPUS \
