@@ -1,11 +1,3 @@
-# Python virtual environment
-
-If necessary, install `venv` module 
-
-```bash
-apt install python3.10-venv
-```
-
 In the parent directory of the target, create the virtual environment. The name of the virtual environment is the same as the directory created
 
 ```bash
@@ -24,3 +16,13 @@ To deactivate, exit the shell or execute `deactivate` (not `bin/deactivate`)
 ```bash
 deactivate
 ```
+
+## Notebooks in the venv
+
+Install jupyter lab in the virtual environment (must be activated)
+
+```
+pip3 install jupyter
+```
+
+Make sure there is not another jupyter executable in the path, out of the virtual environment. Now it can be launched with `jupyter lab`
