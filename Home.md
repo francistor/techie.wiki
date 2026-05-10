@@ -72,3 +72,6 @@ Cloud
 Cheatsheets
 * [Terraform](https://github.com/francistor/techie/wiki/Terraform-cheat-sheet)
 * [Elasticsearch](https://github.com/francistor/techie/wiki/Elasticsearch-Cheatsheet)
+
+LLM
+* [Interact with local mode in Python](https://github.com/francistor/techie/wiki/Interact-with-local-LLM-using-pyhton)
