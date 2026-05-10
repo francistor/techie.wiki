@@ -8,7 +8,7 @@ To activate, execute the script `bin/activate` in the virtual environment direct
 
 ```bash
 cd <dir-for-env>
-bin/activate
+source bin/activate
 ```
 
 To deactivate, exit the shell or execute `deactivate` (not `bin/deactivate`)
