@@ -164,9 +164,9 @@ dig +noall +answer @bastion bootstrap.franciscocardosogil.me
 dig +noall +answer @bastion -x 192.168.123.3
 ```
 
-### Integration with the DNS of the host
+### DNS resolution in the virtual machines
 
-The created virtual machines will use the DNS of the host. Instead of configuring another DNS may be using libvirt, what we do is to force the host DNS resolved daemon to forward the requests to our domain `franciscocardosogil.me` to our Bind server in the bastion host. To do that, create the file `/etc/systemd/resolved.conf.d/internal.conf` with the contents as follows (notice the `~`)
+The created virtual machines will use the DNS of the host (via the dnsmasq instance of the virtual network). In order to avoid making changes in the simple launch VM configuration, what we do is to force the host DNS resolved daemon in the host to forward the requests to our domain `franciscocardosogil.me` to our Bind server in the bastion host. To do that, create the file `/etc/systemd/resolved.conf.d/internal.conf` with the contents as follows (notice the `~`)
 
 ```ini
 [Resolve]
