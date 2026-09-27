@@ -7,7 +7,7 @@ Install OpenAI python module `pip3 install OpenAI`
 ```python
 client = OpenAI(
   base_url="http://localhost:1234/v1", api_key="not-needed")
-  completion = client.chat.completions.create(
+completion = client.chat.completions.create(
   model="not-really-used",
   messages=[
     {"role": "system", "content": "Always answer in rhymes."},
