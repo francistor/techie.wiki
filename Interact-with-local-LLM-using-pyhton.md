@@ -14,6 +14,7 @@ completion = client.chat.completions.create(
     {"role": "user", "content": "Introduce yourself."}
   ],
   temperature=0.7,
+  reasoning_effort=None
 )
 print(completion.choices[0].message)
 ```
